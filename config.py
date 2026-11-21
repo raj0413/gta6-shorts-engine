@@ -6,9 +6,24 @@ Handles environment variables, constants, paths, and persistent state.
 import json
 import logging
 import os
+import ssl
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+# Fix Python 3.14 / OpenSSL 3.x TLS 1.3 EOF bug on Google OAuth endpoints
+try:
+    _orig_ssl_ctx = ssl.create_default_context
+    def _patched_ssl_ctx(*args, **kwargs):
+        ctx = _orig_ssl_ctx(*args, **kwargs)
+        try:
+            ctx.maximum_version = ssl.TLSVersion.TLSv1_2
+        except Exception:
+            pass
+        return ctx
+    ssl.create_default_context = _patched_ssl_ctx
+except Exception:
+    pass
 # Base directory
 BASE_DIR = Path(__file__).resolve().parent
 

@@ -9,10 +9,25 @@ Includes resumable chunked uploading with exponential backoff error recovery.
 import json
 import os
 import random
+import ssl
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+# Fix Python 3.14 / OpenSSL 3.x TLS 1.3 EOF bug on Google OAuth endpoints
+try:
+    _orig_ssl_ctx = ssl.create_default_context
+    def _patched_ssl_ctx(*args, **kwargs):
+        ctx = _orig_ssl_ctx(*args, **kwargs)
+        try:
+            ctx.maximum_version = ssl.TLSVersion.TLSv1_2
+        except Exception:
+            pass
+        return ctx
+    ssl.create_default_context = _patched_ssl_ctx
+except Exception:
+    pass
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -145,9 +160,17 @@ class YouTubeUploader:
                 scopes=YOUTUBE_UPLOAD_SCOPES,
             )
 
-            # Force token refresh to verify credentials
-            creds.refresh(Request())
-            logger.info(f"OAuth2 access token successfully refreshed for channel '{self.channel_name}'.")
+            # Force token refresh to verify credentials (with auto-retry on network/SSL glitch)
+            for attempt in range(1, 4):
+                try:
+                    creds.refresh(Request())
+                    logger.info(f"OAuth2 access token successfully refreshed for channel '{self.channel_name}'.")
+                    break
+                except Exception as ex:
+                    if attempt == 3:
+                        raise ex
+                    logger.warning(f"OAuth token refresh attempt {attempt} failed ({ex}). Retrying in {attempt*2}s...")
+                    time.sleep(attempt * 2)
 
             self._youtube_service = build("youtube", "v3", credentials=creds)
             return self._youtube_service

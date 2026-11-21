@@ -1,0 +1,109 @@
+name: 🚀 Autonomous Daily GTA 6 Shorts Publisher & Safety Engine
+
+on:
+  schedule:
+    # 02:30 UTC = 08:00 AM IST (Morning slot 1 & 2 quota reset & schedule)
+    - cron: '30 2 * * *'
+    # 06:30 UTC = 12:00 PM IST (Noon slot sweep)
+    - cron: '30 6 * * *'
+    # 12:30 UTC = 06:00 PM IST (Evening prime-time quota reset & remaining slots sweep)
+    - cron: '30 12 * * *'
+
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: "Target Date for Scheduling ('tomorrow', 'today', or 'YYYY-MM-DD')"
+        type: string
+        required: false
+        default: 'tomorrow'
+      dry_run:
+        description: 'Dry Run (Simulate schedule without actual YouTube uploads)'
+        type: boolean
+        required: false
+        default: false
+      check_safety_only:
+        description: 'Check Safety Only (Deep scan both channels for restrictions/claims and auto-delete flagged videos)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  autonomous_publisher:
+    name: "🎮 Daily Autonomous Publisher & Guard"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install FFmpeg & Fonts
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu fonts-noto-color-emoji
+          ffmpeg -version | head -n 2
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -r requirements.txt
+
+      - name: Restore YouTube Cookies
+        env:
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+        run: |
+          if [ -n "$YOUTUBE_COOKIES" ]; then
+            echo "$YOUTUBE_COOKIES" > cookies.txt
+            echo "✅ YouTube authentication cookies loaded successfully."
+          fi
+
+      - name: Run Autonomous Shorts Engine
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_REFRESH_TOKEN_VICEPULSE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_VICEPULSE }}
+          YOUTUBE_REFRESH_TOKEN_LEONIDA6: ${{ secrets.YOUTUBE_REFRESH_TOKEN_LEONIDA6 }}
+        run: |
+          echo "============================================================"
+          echo "🚀 EXECUTING AUTONOMOUS SHORTS ENGINE"
+          echo "   Target Date:       ${{ inputs.target_date || 'tomorrow' }}"
+          echo "   Dry Run:           ${{ inputs.dry_run || 'false' }}"
+          echo "   Check Safety Only: ${{ inputs.check_safety_only || 'false' }}"
+          echo "============================================================"
+
+          if [ "${{ inputs.check_safety_only }}" = "true" ]; then
+            python daily_autonomous_engine.py --check-safety
+          else
+            CMD="python daily_autonomous_engine.py --date ${{ inputs.target_date || 'tomorrow' }}"
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              CMD="$CMD --dry-run"
+            fi
+            echo "Executing: $CMD"
+            eval $CMD
+          fi
+
+      - name: Commit Updated History
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain history.json)" ]; then
+            git add history.json
+            git commit -m "chore(history): update daily published shorts archive [skip ci]"
+            git push
+          else
+            echo "No changes in history.json to commit."
+          fi

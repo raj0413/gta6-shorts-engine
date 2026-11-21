@@ -234,15 +234,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
            - Applies ASS animated subtitles & watermarks.
         4. Outputs 1080x1920 60/30fps MP4 ready for YouTube Shorts.
         """
-        raw_clip = self.download_video_slice(video_url, video_id, start_time, duration)
-        if not raw_clip:
-            logger.error("Could not obtain raw video slice. Aborting render.")
-            return None
-
         clean_slug = re.sub(r"[^a-zA-Z0-9_-]", "_", streamer_name)
         ch_slug = f"{re.sub(r'[^a-zA-Z0-9_-]', '_', channel_name)}_" if channel_name else ""
         out_name = output_filename or f"short_{ch_slug}{clean_slug}_{video_id}_{int(start_time)}.mp4"
         final_output = OUTPUT_DIR / out_name
+        if final_output.exists() and final_output.stat().st_size > 1000000:
+            logger.info(f"Reusing pre-rendered short: {final_output.name} ({final_output.stat().st_size / (1024 * 1024):.2f} MB)")
+            return final_output
+
+        raw_clip = self.download_video_slice(video_url, video_id, start_time, duration)
+        if not raw_clip:
+            logger.error("Could not obtain raw video slice. Aborting render.")
+            return None
 
         ass_file = TEMP_DIR / f"{video_id}_{int(start_time)}_subs.ass"
         self.generate_ass_subtitles(
