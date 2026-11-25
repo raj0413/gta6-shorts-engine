@@ -5,9 +5,8 @@ echo   AUTONOMOUS GTA 6 SHORTS ENGINE - DAILY AUTOMATION
 echo ============================================================
 echo.
 cd /d "%~dp0"
-python daily_autonomous_engine.py --date tomorrow
+python daily_autonomous_engine.py --date today
 echo.
 echo ============================================================
-echo   Daily scheduling run finished. Press any key to exit.
+echo   Daily scheduling run finished.
 echo ============================================================
-pause

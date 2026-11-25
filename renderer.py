@@ -64,26 +64,38 @@ class VideoRenderer:
             f"({duration:.1f}s) from {video_url}..."
         )
 
-        # Download best video (up to 1080p) + best audio using fast HLS m3u8 or DASH formats
-        cmd = get_yt_dlp_cmd() + [
-            "-f", "300/301/311+234/312+234/bv*[height<=1080]+ba/best",
-            "--download-sections", f"*{start_time}-{end_time}",
-            "--no-warnings",
-            "-o", str(clip_file),
-            video_url,
+        # Download best video (up to 1080p) + best audio with robust fallback
+        format_str = "300/301/311+234/312+234/bv*[height<=1080]+ba/b[height<=1080]/best"
+        attempts = [
+            get_yt_dlp_cmd() + [
+                "-f", format_str,
+                "--download-sections", f"*{start_time}-{end_time}",
+                "--no-warnings",
+                "-o", str(clip_file),
+                video_url,
+            ],
+            get_yt_dlp_cmd() + [
+                "-f", "bv*[height<=1080]+ba/b/best",
+                "--extractor-args", "youtube:player_client=tv,android,web",
+                "--download-sections", f"*{start_time}-{end_time}",
+                "--no-warnings",
+                "-o", str(clip_file),
+                video_url,
+            ],
         ]
 
-        try:
-            res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
-            if clip_file.exists() and clip_file.stat().st_size > 500000:
-                logger.info(f"Video slice downloaded: {clip_file.stat().st_size / (1024*1024):.2f} MB")
-                return clip_file
+        for idx, cmd in enumerate(attempts, 1):
+            try:
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+                if clip_file.exists() and clip_file.stat().st_size > 500000:
+                    logger.info(f"Video slice downloaded: {clip_file.stat().st_size / (1024*1024):.2f} MB")
+                    return clip_file
+                logger.warning(f"yt-dlp attempt {idx} failed. Stderr: {res.stderr[:300]}")
+            except Exception as e:
+                logger.warning(f"yt-dlp attempt {idx} exception: {e}")
 
-            logger.error(f"Failed to download video slice. Stderr: {res.stderr[:300]}")
-            return None
-        except Exception as e:
-            logger.error(f"yt-dlp download section exception: {e}")
-            return None
+        logger.error("Could not download video slice after all fallback attempts.")
+        return None
 
     def _format_ass_time(self, seconds: float) -> str:
         """Converts float seconds into ASS timestamp format: H:MM:SS.cs"""

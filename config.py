@@ -117,7 +117,7 @@ def get_yt_dlp_cmd() -> List[str]:
     if deno_path:
         base.extend(["--js-runtimes", f"deno:{deno_path}", "--remote-components", "ejs:github"])
     elif shutil.which("node"):
-        base.extend(["--js-runtimes", "node"])
+        base.extend(["--js-runtimes", "node", "--remote-components", "ejs:github"])
 
     # Pass cookies.txt if present (most reliable method)
     cookie_file = BASE_DIR / "cookies.txt"
