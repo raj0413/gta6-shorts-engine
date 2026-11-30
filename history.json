@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-29T19:41:20.719247+00:00",
+  "last_updated": "2026-11-30T11:08:50.652753+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -436,6 +436,22 @@
           "short_id": null,
           "viral_score": 8,
           "created_at": "2026-11-29T19:41:20.719247+00:00"
+        }
+      ]
+    },
+    "UHYxMVIZdTo": {
+      "streamer": "GamerFleet",
+      "title": "Part 5 - PLAYING GTA 6 UNTIL I BEAT IT 😎 | GTA 6 MARATHON 2026-11-30 11:02",
+      "first_scouted": "2026-11-30T11:08:50.652753+00:00",
+      "clips": [
+        {
+          "start": 5.0,
+          "end": 53.0,
+          "duration": 48.0,
+          "short_title": "GTA 6 IS ABSOLUTELY BROKEN! 💀🔥",
+          "short_id": "VicePulse:DQGpiWE_h8Y,LEONIDA 6:dsWywY6GEuw",
+          "viral_score": 8,
+          "created_at": "2026-11-30T11:08:50.652753+00:00"
         }
       ]
     }
@@ -887,6 +903,14 @@
       "streamer": "GamerFleet",
       "title": "GTA 6 HEIST GONE WRONG! 😱🔥",
       "published_at": "2026-11-29T19:41:20.719247+00:00",
+      "viral_score": 8
+    },
+    {
+      "video_id": "UHYxMVIZdTo",
+      "short_id": "VicePulse:DQGpiWE_h8Y,LEONIDA 6:dsWywY6GEuw",
+      "streamer": "GamerFleet",
+      "title": "GTA 6 IS ABSOLUTELY BROKEN! 💀🔥",
+      "published_at": "2026-11-30T11:08:50.652753+00:00",
       "viral_score": 8
     }
   ]
