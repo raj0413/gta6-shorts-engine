@@ -78,8 +78,8 @@ YOUTUBE_REFRESH_TOKEN_LEONIDA6: str = os.getenv("YOUTUBE_REFRESH_TOKEN_LEONIDA6"
 # ---------------------------------------------------------------------------
 MIN_VIEWERS: int = int(os.getenv("MIN_VIEWERS", "2000"))
 MIN_VIRAL_SCORE: int = int(os.getenv("MIN_VIRAL_SCORE", "8"))
-DEFAULT_CLIP_DURATION: int = int(os.getenv("DEFAULT_CLIP_DURATION", "48"))  # Seconds (40-55)
-MAX_SHORTS_PER_RUN: int = int(os.getenv("MAX_SHORTS_PER_RUN", "2"))
+DEFAULT_CLIP_DURATION: int = int(os.getenv("DEFAULT_CLIP_DURATION", "26"))  # Seconds (22-28s viral retention loop)
+MAX_SHORTS_PER_RUN: int = int(os.getenv("MAX_SHORTS_PER_RUN", "3"))
 UPLOAD_PRIVACY_STATUS: str = os.getenv("UPLOAD_PRIVACY_STATUS", "public").lower()
 AUTO_UPLOAD: bool = os.getenv("AUTO_UPLOAD", "true").lower() in ("true", "1", "yes")
 

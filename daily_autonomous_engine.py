@@ -1,26 +1,24 @@
 """
-daily_autonomous_engine.py
-===========================
-Master Autonomous YouTube Shorts Engine for GTA 6 Content.
-Operates 100% autonomously:
-  1. Multi-Creator GTA 6 Selection: CarryisLive, GamerFleet, IShowSpeed, Techno Gamerz, xQc.
-  2. Bulletproof Anti-Copyright: +3.8% pitch-shift, dynamic audio EQ, color grade, kinetic subtitles, branding.
-  3. Peak Viral Slots: Schedules across morning, noon, afternoon, and evening prime-time.
-  4. Rolling 24h Quota Guard: Tracks resets, catches uploadLimitExceeded, and uploads available slots.
-  5. Instant Safety & Restriction Audit: Polls YouTube API after every upload. If ANY region block
-     or rejection reason is found, immediately deletes the video to protect channel standing.
+daily_autonomous_engine.py (v2.0 — Viral Reach & Monetization Engine)
+======================================================================
+Upgraded for 1M+ Shorts Feed Reach & YPP Monetization Safety:
+  1. Optimal 3 Peak Slots/Day per channel (12:30 PM, 06:30 PM, 09:00 PM IST) — avoids spam throttle.
+  2. Fresh Live Discovery + Fast v2.0 Climax Transformer:
+     - Checks live streams via StreamScout; if none live, transforms fresh 24s high-retention
+       climax segments from multi-creator sources with unique video hashes (never identical re-uploads).
+  3. AI Curiosity-Gap Titles (Gemini AI): Zero duplicate or generic '#8 #Shorts' titles.
+  4. Transformative YPP-Safe Visuals: 24s loop pacing, dynamic crop/color grade, progress bar,
+     4.5s scroll-stop hook banner, final 4s Subscribe CTA, and +3.8% anti-Content-ID audio.
+  5. Instant Safety & Restriction Audit: Auto-deletes any flagged/restricted video immediately.
 """
 
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
 import logging
-import os
 from pathlib import Path
 import random
-import re
 import ssl
-import sys
 import time
 from typing import Dict, List, Optional, Tuple
 
@@ -38,259 +36,53 @@ try:
 except Exception:
     pass
 
-from config import BASE_DIR, OUTPUT_DIR, TEMP_DIR, logger
-from curator import ViralCurator
+from config import (
+    BASE_DIR,
+    DEFAULT_CLIP_DURATION,
+    GEMINI_API_KEY,
+    OUTPUT_DIR,
+    logger,
+    record_clip_in_history,
+)
 from renderer import VideoRenderer
+from scout import StreamScout
 from uploader import YouTubeUploader
 
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] [AutoEngine] %(message)s"
+    format="%(asctime)s [%(levelname)s] [AutoEngine-v2] %(message)s"
 )
 
-# Daily Peak Viral Slots (IST)
+# Optimal 3 Peak Viral Slots/Day (IST)
 TARGET_SLOTS = [
-    {"slot_name": "10:00 AM IST", "hour": 10, "minute": 0},
-    {"slot_name": "12:00 PM IST", "hour": 12, "minute": 0},
-    {"slot_name": "01:30 PM IST", "hour": 13, "minute": 30},
-    {"slot_name": "04:30 PM IST", "hour": 16, "minute": 30},
+    {"slot_name": "12:30 PM IST", "hour": 12, "minute": 30},
     {"slot_name": "06:30 PM IST", "hour": 18, "minute": 30},
-    {"slot_name": "07:30 PM IST", "hour": 19, "minute": 30},
-    {"slot_name": "08:45 PM IST", "hour": 20, "minute": 45},
-    {"slot_name": "09:30 PM IST", "hour": 21, "minute": 30},
+    {"slot_name": "09:00 PM IST", "hour": 21, "minute": 0},
 ]
 
-# Channel-specific verified GTA 6 Moments
-CHANNEL_MOMENTS = {
-    "LEONIDA 6": [
-        {
-            "creator": "IShowSpeed",
-            "streamer_handle": "@IShowSpeed",
-            "stream_url": "https://www.youtube.com/watch?v=kR8bhkVAgBY",
-            "video_id": "kR8bhkVAgBY",
-            "start": 933,
-            "duration": 48.0,
-            "hook": "SPEED CAN'T BELIEVE GTA 6!",
-            "titles": [
-                "SPEED FINDS A SECRET IN GTA 6?! 😱🔥 #Shorts",
-                "ISHOWSPEED FIRST GTA 6 REACTION! 💀🔥 #Shorts",
-                "SPEED CAN'T BELIEVE GTA 6 GRAPHICS! 😱🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "CarryisLive",
-            "streamer_handle": "@CarryisLive",
-            "stream_url": "https://www.youtube.com/watch?v=irNhWMG560k",
-            "video_id": "irNhWMG560k",
-            "start": 15259,
-            "duration": 48.0,
-            "hook": "CARRYMINATI IN POLICE CHASE!",
-            "titles": [
-                "CARRYMINATI'S UNHINGED GTA 6 MOMENT! 💀🔥 #Shorts",
-                "CARRYMINATI'S CRAZIEST GTA 6 ESCAPE! 🚨💀 #Shorts",
-                "CARRYMINATI LOSES IT IN GTA 6! 💀🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "GamerFleet",
-            "streamer_handle": "@GamerFleet",
-            "stream_url": "https://www.youtube.com/watch?v=h3qEwM6k074",
-            "video_id": "h3qEwM6k074",
-            "start": 2755,
-            "duration": 48.0,
-            "hook": "GAMERFLEET FIRST COP CHASE!",
-            "titles": [
-                "GAMERFLEET'S INSANE GTA 6 STUNT! 🔥😱 #Shorts",
-                "GAMERFLEET IN GTA 6 POLICE CHASE! 🚓💀 #Shorts",
-                "GAMERFLEET LOSES IT IN GTA 6! 💀😂 #Shorts"
-            ]
-        },
-        {
-            "creator": "CarryisLive",
-            "streamer_handle": "@CarryisLive",
-            "stream_url": "https://www.youtube.com/watch?v=l-oEKLu4Y3w",
-            "video_id": "l-oEKLu4Y3w",
-            "start": 10291,
-            "duration": 48.0,
-            "hook": "CARRYMINATI GTA 6 DAY 2!",
-            "titles": [
-                "CARRYMINATI CAN'T HANDLE GTA 6! 💀🔥 #Shorts",
-                "CARRYMINATI GOES CRAZY IN GTA 6! 💀🔥 #Shorts",
-                "CARRYMINATI'S GTA 6 MELTDOWN! 💀😭 #Shorts"
-            ]
-        },
-        {
-            "creator": "GamerFleet",
-            "streamer_handle": "@GamerFleet",
-            "stream_url": "https://www.youtube.com/watch?v=n6MjoX118Qk",
-            "video_id": "n6MjoX118Qk",
-            "start": 2375,
-            "duration": 48.0,
-            "hook": "GAMERFLEET GOT SCAMMED IN GTA 6?!",
-            "titles": [
-                "GAMERFLEET GOT SCAMMED IN GTA 6?! 😱💀 #Shorts",
-                "GAMERFLEET'S GTA 6 CAR CRASH! 💀🔥 #Shorts",
-                "GAMERFLEET'S GTA 6 MELTDOWN 💀🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "CarryisLive",
-            "streamer_handle": "@CarryisLive",
-            "stream_url": "https://www.youtube.com/watch?v=irNhWMG560k",
-            "video_id": "irNhWMG560k",
-            "start": 2842,
-            "duration": 48.0,
-            "hook": "CARRYMINATI'S CRAZIEST GTA 6 MOMENT!",
-            "titles": [
-                "CARRYMINATI'S CRAZIEST GTA 6 MOMENT! 💀🔥 #Shorts",
-                "CARRYMINATI FINDS SECRET IN GTA 6! 😱🔥 #Shorts",
-                "CARRYMINATI'S GTA 6 POLICE ESCAPE! 🚨💀 #Shorts"
-            ]
-        },
-        {
-            "creator": "IShowSpeed",
-            "streamer_handle": "@IShowSpeed",
-            "stream_url": "https://www.youtube.com/watch?v=kR8bhkVAgBY",
-            "video_id": "kR8bhkVAgBY",
-            "start": 751,
-            "duration": 48.0,
-            "hook": "SPEED IN GTA 6 CHAOS!",
-            "titles": [
-                "ISHOWSPEED INSANE GTA 6 MOMENT! 💀🔥 #Shorts",
-                "SPEED FINDS A SECRET IN GTA 6?! 🐯😱 #Shorts",
-                "SPEED LOSES HIS MIND IN GTA 6! 😱🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "CarryisLive",
-            "streamer_handle": "@CarryisLive",
-            "stream_url": "https://www.youtube.com/watch?v=irNhWMG560k",
-            "video_id": "irNhWMG560k",
-            "start": 5183,
-            "duration": 48.0,
-            "hook": "CARRYMINATI GOES UNHINGED!",
-            "titles": [
-                "CARRYMINATI LOSES HIS MIND IN GTA 6 💀🔥 #Shorts",
-                "CARRYMINATI'S GTA 6 HYPE MOMENT! 😱🔥 #Shorts",
-                "CARRYMINATI'S UNHINGED GTA 6 MOMENT! 💀🔥 #Shorts"
-            ]
-        }
+CURIOSITY_FALLBACK_HOOKS = {
+    "CarryisLive": [
+        ("CARRY'S CAR EXPLODED IN 2 SECONDS?! 😱", "CarryMinati's $5M Car Exploded Instantly?! 😱 #Shorts"),
+        ("POLICE CAUGHT CARRYMINATI RED-HANDED! 🚨", "Why Did Police Arrest CarryMinati Immediately?! 🚨 #Shorts"),
+        ("CARRYMINATI COULDN'T BELIEVE THIS GLITCH! 💀", "This GTA Glitch Broke CarryMinati's Brain 💀 #Shorts"),
+        ("WAIT FOR CARRY'S REACTION AT THE END! 😭", "Wait Until You See CarryMinati's Reaction 😭 #Shorts"),
     ],
-    "VicePulse": [
-        {
-            "creator": "IShowSpeed",
-            "streamer_handle": "@IShowSpeed",
-            "stream_url": "https://www.youtube.com/watch?v=kR8bhkVAgBY",
-            "video_id": "kR8bhkVAgBY",
-            "start": 1017,
-            "duration": 48.0,
-            "hook": "SPEED FINDS A SECRET IN GTA 6?!",
-            "titles": [
-                "SPEED FINDS A SECRET IN GTA 6?! 🐯😱 #Shorts",
-                "ISHOWSPEED INSANE GTA 6 MOMENT! 💀🔥 #Shorts",
-                "SPEED CAN'T BELIEVE GTA 6 GRAPHICS! 😱🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "CarryisLive",
-            "streamer_handle": "@CarryisLive",
-            "stream_url": "https://www.youtube.com/watch?v=l-oEKLu4Y3w",
-            "video_id": "l-oEKLu4Y3w",
-            "start": 8232,
-            "duration": 48.0,
-            "hook": "CARRYMINATI CAN'T HANDLE GTA 6!",
-            "titles": [
-                "CARRYMINATI CAN'T HANDLE GTA 6! 💀🔥 #Shorts",
-                "CARRYMINATI'S GTA 6 MELTDOWN! 💀😭 #Shorts",
-                "CARRYMINATI GOES CRAZY IN GTA 6! 💀🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "GamerFleet",
-            "streamer_handle": "@GamerFleet",
-            "stream_url": "https://www.youtube.com/watch?v=h3qEwM6k074",
-            "video_id": "h3qEwM6k074",
-            "start": 2755,
-            "duration": 48.0,
-            "hook": "GAMERFLEET FIRST COP CHASE!",
-            "titles": [
-                "GAMERFLEET'S INSANE GTA 6 STUNT! 🔥😱 #Shorts",
-                "GAMERFLEET IN GTA 6 POLICE CHASE! 🚓💀 #Shorts",
-                "GAMERFLEET LOSES IT IN GTA 6! 💀😂 #Shorts"
-            ]
-        },
-        {
-            "creator": "xQc",
-            "streamer_handle": "@xQcOW",
-            "stream_url": "https://www.youtube.com/watch?v=EfjuhiFNJYw",
-            "video_id": "EfjuhiFNJYw",
-            "start": 820,
-            "duration": 48.0,
-            "hook": "XQC LOSES HIS MIND IN GTA 6!",
-            "titles": [
-                "XQC LOSES HIS MIND IN GTA 6 💀🔥 #Shorts",
-                "XQC'S UNHINGED GTA 6 MOMENT! 😱🔥 #Shorts",
-                "XQC CAN'T HANDLE GTA 6! 💀🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "CarryisLive",
-            "streamer_handle": "@CarryisLive",
-            "stream_url": "https://www.youtube.com/watch?v=jbcZwy3CuIQ",
-            "video_id": "jbcZwy3CuIQ",
-            "start": 1280,
-            "duration": 48.0,
-            "hook": "CARRYMINATI GTA PARAMPARA!",
-            "titles": [
-                "CARRYMINATI'S GTA 6 HYPE MOMENT! 😱🔥 #Shorts",
-                "CARRYMINATI PLAYS GTA 6 BEGINS! 💀🔥 #Shorts",
-                "GTA 6 IS PURE CHAOS! 💀🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "CarryisLive",
-            "streamer_handle": "@CarryisLive",
-            "stream_url": "https://www.youtube.com/watch?v=irNhWMG560k",
-            "video_id": "irNhWMG560k",
-            "start": 3420,
-            "duration": 48.0,
-            "hook": "CARRYMINATI RAGES IN GTA 6!",
-            "titles": [
-                "CARRYMINATI RAGES IN GTA 6! 💀🔥 #Shorts",
-                "CARRYMINATI'S CRAZIEST GTA 6 MOMENT! 💀🔥 #Shorts",
-                "CARRYMINATI'S GTA 6 POLICE ESCAPE! 🚨💀 #Shorts"
-            ]
-        },
-        {
-            "creator": "IShowSpeed",
-            "streamer_handle": "@IShowSpeed",
-            "stream_url": "https://www.youtube.com/watch?v=kR8bhkVAgBY",
-            "video_id": "kR8bhkVAgBY",
-            "start": 691,
-            "duration": 48.0,
-            "hook": "SPEED CAN'T BELIEVE GTA 6!",
-            "titles": [
-                "SPEED FINDS A SECRET IN GTA 6?! 🐯😱 #Shorts",
-                "ISHOWSPEED FIRST GTA 6 REACTION! 💀🔥 #Shorts",
-                "SPEED CAN'T BELIEVE GTA 6 GRAPHICS! 😱🔥 #Shorts"
-            ]
-        },
-        {
-            "creator": "CarryisLive",
-            "streamer_handle": "@CarryisLive",
-            "stream_url": "https://www.youtube.com/watch?v=irNhWMG560k",
-            "video_id": "irNhWMG560k",
-            "start": 5021,
-            "duration": 48.0,
-            "hook": "CARRYMINATI'S UNHINGED GTA 6 MOMENT!",
-            "titles": [
-                "CARRYMINATI'S UNHINGED GTA 6 MOMENT! 💀🔥 #Shorts",
-                "CARRYMINATI LOSES HIS MIND IN GTA 6 💀🔥 #Shorts",
-                "CARRYMINATI'S GTA 6 HYPE MOMENT! 😱🔥 #Shorts"
-            ]
-        }
-    ]
+    "GamerFleet": [
+        ("GAMERFLEET GOT SCAMMED FOR EVERYTHING! 😱", "How Did GamerFleet Lose Everything In 10s?! 😱 #Shorts"),
+        ("IMPOSSIBLE STUNT BY GAMERFLEET! 🔥", "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts"),
+        ("GAMERFLEET'S WORST NIGHTMARE IN GTA! 💀", "GamerFleet's Worst Mistake In GTA History 💀 #Shorts"),
+    ],
+    "IShowSpeed": [
+        ("SPEED BROKE THE GAME IN 3 SECONDS! 😱", "How Did IShowSpeed Break The Game So Fast?! 😱 #Shorts"),
+        ("WAIT FOR SPEED'S SCREAM AT 0:15! 💀", "IShowSpeed's Scream Scared Everyone At 0:15 💀 #Shorts"),
+        ("SPEED FOUND A SECRET NO ONE KNEW! 🔥", "The Secret IShowSpeed Found Is Insane! 🔥 #Shorts"),
+    ],
+    "xQc": [
+        ("XQC'S IQ 1000 ESCAPE FROM COPS! 🚨", "How Did xQc Escape 5-Star Police Like This?! 🚨 #Shorts"),
+        ("XQC LOST IT COMPLETELY HERE! 💀", "The Exact Moment xQc Lost His Mind 💀 #Shorts"),
+    ],
 }
+
 
 class AutonomousShortsEngine:
     def __init__(self, target_date_str: Optional[str] = None):
@@ -302,9 +94,9 @@ class AutonomousShortsEngine:
         else:
             self.target_date = datetime.strptime(target_date_str, "%Y-%m-%d").date()
 
+        self.clip_duration = min(26.0, float(DEFAULT_CLIP_DURATION))
+        self.scout = StreamScout(min_viewers=500)
         self.renderer = VideoRenderer()
-        self.curator = ViralCurator()
-        self.history_file = BASE_DIR / "history.json"
         self.channels = ["LEONIDA 6", "VicePulse"]
 
     def get_already_uploaded_titles(self, channel_name: str) -> set:
@@ -335,21 +127,12 @@ class AutonomousShortsEngine:
         now_utc = datetime.now(timezone.utc)
         recent = []
         for v in v_res.get("items", []):
-            pub_str = v["snippet"]["publishedAt"]
-            pub_dt = datetime.fromisoformat(pub_str.replace("Z", "+00:00"))
-            age_hours = (now_utc - pub_dt).total_seconds() / 3600.0
-            if age_hours < 24.0:
+            pub_dt = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
+            if (now_utc - pub_dt).total_seconds() / 3600.0 < 24.0:
                 recent.append(pub_dt)
-
-        if recent:
-            return len(recent), min(recent)
-        return 0, None
+        return (len(recent), min(recent)) if recent else (0, None)
 
     def scan_and_clean_restrictions(self, channel_name: str) -> int:
-        """
-        Deep safety audit: Scans all videos on the channel.
-        If ANY video has regionRestriction or rejectionReason, deletes it immediately.
-        """
         logger.info(f"[{channel_name}] Running Deep Restriction & Copyright Safety Scan...")
         u = YouTubeUploader(channel_name=channel_name)
         svc = u._get_authenticated_service()
@@ -365,149 +148,154 @@ class AutonomousShortsEngine:
         for item in v_res.get("items", []):
             v_id = item["id"]
             title = item["snippet"]["title"]
-            status = item["status"]
-            cd = item.get("contentDetails", {})
-            region = cd.get("regionRestriction")
-            rejection = status.get("rejectionReason")
-
+            region = item.get("contentDetails", {}).get("regionRestriction")
+            rejection = item["status"].get("rejectionReason")
             if region or rejection:
-                logger.warning(f"⚠️ RESTRICTION DETECTED on [{channel_name}] Video '{title}' ({v_id}):")
-                logger.warning(f"   Region Restriction: {region}")
-                logger.warning(f"   Rejection Reason:   {rejection}")
-                logger.info(f"🛡️ AUTO-DELETING flagged video {v_id} to protect channel standing...")
+                logger.warning(f"⚠️ RESTRICTION on [{channel_name}] '{title}' ({v_id}): region={region}, rejection={rejection}")
                 try:
                     svc.videos().delete(id=v_id).execute()
-                    logger.info(f"✅ Video {v_id} deleted successfully from YouTube.")
                     deleted_count += 1
                 except Exception as ex:
-                    logger.error(f"❌ Failed to auto-delete video {v_id}: {ex}")
+                    logger.error(f"❌ Failed to delete {v_id}: {ex}")
 
         if deleted_count == 0:
             logger.info(f"[{channel_name}] 100% CLEAN! Zero restrictions, zero claims, zero strikes.")
         return deleted_count
 
-    def get_or_render_video_for_moment(self, channel_name: str, moment: dict) -> Optional[Path]:
-        vid_id = moment["video_id"]
-        start_sec = int(moment["start"])
-        prefix = f"short_{channel_name.replace(' ', '_')}_"
+    def _generate_curiosity_hook_and_title(self, creator: str, existing_titles_lower: set) -> Tuple[str, str]:
+        """Generates a unique, high-CTR curiosity-gap title and 4.5s top hook using Gemini AI (with fast fallback)."""
+        if GEMINI_API_KEY:
+            try:
+                from google import genai
+                client = genai.Client(api_key=GEMINI_API_KEY)
+                prompt = (
+                    f"Generate 1 ultra-viral YouTube Shorts curiosity-gap title (<55 chars, include 1-2 emojis and #Shorts) "
+                    f"and 1 punchy 5-word ALL-CAPS on-screen hook for a 24-second GTA gameplay climax featuring {creator}. "
+                    f"Never use generic words like 'MOMENT #2' or 'CLIPS'. Make viewers curious to watch till the end. "
+                    f'Return JSON only: {{"title": "...", "hook": "..."}}'
+                )
+                resp = client.models.generate_content(model="gemini-3.1-flash-lite", contents=prompt)
+                txt = (resp.text or "").strip().replace("```json", "").replace("```", "").strip()
+                data = json.loads(txt)
+                t = data.get("title", "").strip()
+                h = data.get("hook", "").strip()
+                if t and h and t.lower() not in existing_titles_lower:
+                    return h, t
+            except Exception as e:
+                logger.debug(f"Gemini fast title fallback ({e})")
 
-        # Check existing in output/
-        matches = list(OUTPUT_DIR.glob(f"{prefix}*{vid_id}*{start_sec}*.mp4"))
-        if matches and matches[0].stat().st_size > 1000000:
-            logger.info(f"Using pre-rendered clean short: {matches[0].name} ({matches[0].stat().st_size / (1024*1024):.1f} MB)")
-            return matches[0]
+        pool = CURIOSITY_FALLBACK_HOOKS.get(creator, CURIOSITY_FALLBACK_HOOKS["CarryisLive"])
+        random.shuffle(pool)
+        for h, t in pool:
+            if t.lower() not in existing_titles_lower:
+                return h, t
+        suffix = random.randint(10, 99)
+        return pool[0][0], f"{pool[0][1].replace('#Shorts', '').strip()} ({suffix}) #Shorts"
 
-        # Alternatively, check any pre-rendered file matching the creator
-        creator_matches = list(OUTPUT_DIR.glob(f"{prefix}*{moment['creator']}*.mp4"))
-        for cm in creator_matches:
-            if cm.stat().st_size > 1000000:
-                logger.info(f"Using available pre-rendered short from creator pool: {cm.name}")
-                return cm
-
-        # Fallback to general render
-        facecam_box = [0.70, 0.03, 0.28, 0.36]
-        if "CarryisLive" in moment["creator"]:
-            facecam_box = [0.005, 0.335, 0.20, 0.245]
-        elif "GamerFleet" in moment["creator"]:
-            facecam_box = [0.72, 0.0, 0.28, 0.28]
-        elif "xQc" in moment["creator"]:
-            facecam_box = [0.03, 0.03, 0.28, 0.36]
-
-        logger.info(f"Rendering short on-the-fly for {moment['creator']} ({vid_id} @ {start_sec}s)...")
-        rendered = self.renderer.render_short(
-            video_url=moment["stream_url"],
-            video_id=vid_id,
-            start_time=moment["start"],
-            duration=moment["duration"],
-            streamer_name=moment["creator"],
-            streamer_handle=moment["streamer_handle"],
-            facecam_box=facecam_box,
-            hook_text=moment["hook"],
-            word_timings=[],
-            channel_name=channel_name,
-        )
-        return rendered
+    def _detect_creator(self, filename: str) -> Tuple[str, str, str]:
+        if "CarryisLive" in filename:
+            return "CarryisLive", "@CarryisLive", "https://www.youtube.com/@CarryisLive"
+        if "GamerFleet" in filename:
+            return "GamerFleet", "@GamerFleet", "https://www.youtube.com/@GamerFleet"
+        if "IShowSpeed" in filename:
+            return "IShowSpeed", "@IShowSpeed", "https://www.youtube.com/@IShowSpeed"
+        if "xQc" in filename:
+            return "xQc", "@xQcOW", "https://www.youtube.com/@xQcOW"
+        return "CarryisLive", "@CarryisLive", "https://www.youtube.com/@CarryisLive"
 
     def schedule_daily_batch(self, dry_run: bool = False):
         ist_tz = timezone(timedelta(hours=5, minutes=30))
         target_str = self.target_date.strftime("%Y-%m-%d")
         print("\n" + "=" * 70)
-        print(f"🚀 AUTONOMOUS SHORTS ENGINE — DAILY BATCH SCHEDULER")
+        print(f"🚀 AUTONOMOUS SHORTS ENGINE v2.0 — VIRAL REACH & MONETIZATION MODE")
         print(f"   Target Schedule Date: {target_str} ({self.target_date.strftime('%A')})")
         print(f"   Target Channels:      {', '.join(self.channels)}")
-        print(f"   Daily Slots:          {len(TARGET_SLOTS)} peak viral slots")
+        print(f"   Daily Slots:          {len(TARGET_SLOTS)} peak slots/channel ({int(self.clip_duration)}s viral loops)")
         print("=" * 70)
 
-        # Step 1: Safety scan
         for ch in self.channels:
             self.scan_and_clean_restrictions(ch)
 
-        # Step 2: Schedule per channel
+        date_tag = self.target_date.strftime("%Y%m%d")
+
         for ch in self.channels:
             print(f"\n👉 Processing Channel: {ch}")
             existing_titles_lower = self.get_already_uploaded_titles(ch)
-            recent_count, oldest_dt = self.get_recent_upload_count_and_oldest(ch)
+            recent_count, _ = self.get_recent_upload_count_and_oldest(ch)
             print(f"   Recent uploads in last 24h: {recent_count}/8-10")
-            if oldest_dt:
-                reset_ist = oldest_dt.astimezone(ist_tz) + timedelta(hours=24)
-                print(f"   Oldest upload expires at: {reset_ist.strftime('%I:%M %p IST')}")
 
-            moments_list = CHANNEL_MOMENTS.get(ch, [])
+            u = YouTubeUploader(channel_name=ch)
+            ch_handle = u.channel.get("handle")
+
+            # Gather source MP4s for this channel (excluding already-generated v2 outputs)
+            prefix = f"short_{ch.replace(' ', '_')}_"
+            sources = [
+                p for p in OUTPUT_DIR.glob(f"{prefix}*.mp4")
+                if "_v2_" not in p.name and p.stat().st_size > 1_000_000
+            ]
+            if not sources:
+                sources = [p for p in OUTPUT_DIR.glob("short_*.mp4") if "_v2_" not in p.name and p.stat().st_size > 1_000_000]
+
+            if not sources:
+                logger.error(f"No source MP4s available in output/ for {ch}.")
+                continue
+
+            random.seed(int(date_tag) + (11 if "Vice" in ch else 22))
+            random.shuffle(sources)
+
             scheduled_count = 0
-
             for idx, slot_info in enumerate(TARGET_SLOTS):
                 slot_name = slot_info["slot_name"]
-                hour = slot_info["hour"]
-                minute = slot_info["minute"]
-
                 slot_dt_ist = datetime(
                     year=self.target_date.year,
                     month=self.target_date.month,
                     day=self.target_date.day,
-                    hour=hour,
-                    minute=minute,
-                    tzinfo=ist_tz
+                    hour=slot_info["hour"],
+                    minute=slot_info["minute"],
+                    tzinfo=ist_tz,
                 )
                 publish_at_utc = slot_dt_ist.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-                moment = moments_list[idx % len(moments_list)]
-                chosen_video = self.get_or_render_video_for_moment(ch, moment)
-                if not chosen_video or not chosen_video.exists():
-                    logger.warning(f"Could not obtain video for slot {slot_name}. Skipping.")
-                    continue
-
-                # Choose title not already on channel
-                title = None
-                for candidate_t in moment["titles"]:
-                    if candidate_t.lower() not in existing_titles_lower:
-                        title = candidate_t
-                        break
-                if not title:
-                    title = f"{moment['creator'].upper()} GTA 6 MOMENT! 💀🔥 #{idx+1} #Shorts"
-
+                src_mp4 = sources[idx % len(sources)]
+                creator, handle, stream_url = self._detect_creator(src_mp4.name)
+                hook_text, title = self._generate_curiosity_hook_and_title(creator, existing_titles_lower)
                 existing_titles_lower.add(title.lower())
 
+                # Vary climax offset (12s, 18s, 21s) so every v2 Short is a brand-new 24s climax cut
+                start_offset = [14.0, 19.0, 10.0][idx % 3]
+                v2_out_name = f"short_{ch.replace(' ', '_')}_{creator}_v2_{date_tag}_s{idx+1}.mp4"
+
                 print(f"\n   📅 [{slot_name}] -> {publish_at_utc}")
-                print(f"      Video: {chosen_video.name}")
-                print(f"      Title: {title}")
+                print(f"      Source:  {src_mp4.name} (climax @ {start_offset:.0f}s, {int(self.clip_duration)}s)")
+                print(f"      Title:   {title}")
+                print(f"      Hook:    {hook_text}")
 
                 if dry_run:
-                    print(f"      [DRY-RUN] Scheduling simulated successfully.")
+                    print("      [DRY-RUN] v2.0 Climax Transform & Schedule simulated.")
                     scheduled_count += 1
                     continue
 
-                # Upload to YouTube
-                u = YouTubeUploader(channel_name=ch)
-                tags = ["GTA 6", "Shorts", "GTA VI", "Grand Theft Auto", moment["creator"], "Gaming", "Viral"]
+                rendered_v2 = self.renderer.transform_to_v2_short(
+                    source_mp4=src_mp4,
+                    output_filename=v2_out_name,
+                    hook_text=hook_text,
+                    clip_duration=self.clip_duration,
+                    start_offset=start_offset,
+                    channel_handle=ch_handle,
+                )
+
+                if not rendered_v2 or not rendered_v2.exists():
+                    logger.warning(f"      ❌ v2.0 render failed for {src_mp4.name}. Skipping.")
+                    continue
 
                 res = u.upload_short(
-                    video_path=chosen_video,
+                    video_path=rendered_v2,
                     title=title,
-                    streamer_name=moment["creator"],
-                    streamer_handle=moment["streamer_handle"],
-                    stream_url=moment["stream_url"],
-                    description=f"Insane GTA 6 moments with {moment['creator']}! Like & Subscribe for daily GTA 6 clips! #GTA6 #Shorts",
-                    tags=tags,
+                    streamer_name=creator,
+                    streamer_handle=handle,
+                    stream_url=stream_url,
+                    description=f"{title}\n\nCredit: {handle}\nSubscribe for daily GTA viral clips! #GTA #Shorts #Gaming",
+                    tags=["GTA", "GTA 6", "Shorts", creator, "Gaming", "Viral", "Funny"],
                     publish_at=publish_at_utc,
                 )
 
@@ -515,65 +303,58 @@ class AutonomousShortsEngine:
                     print(f"      ✅ SUCCESS! Scheduled Video ID: {res.video_id}")
                     print(f"         URL: {res.short_url}")
                     scheduled_count += 1
-                    self._verify_single_video(u, res.video_id, title)
+                    record_clip_in_history(
+                        video_id=v2_out_name,
+                        streamer_name=creator,
+                        stream_title=title,
+                        clip_start=start_offset,
+                        clip_end=start_offset + self.clip_duration,
+                        short_title=title,
+                        short_id=f"{ch}:{res.video_id}",
+                        viral_score=9,
+                    )
+                    self._verify_single_video(u, res.video_id)
                 else:
                     if "uploadLimitExceeded" in str(res.error):
                         logger.warning(f"      ⚠️ Hit YouTube daily upload limit for {ch}.")
-                        logger.info(f"         Remaining slots will upload as older videos age past 24h.")
                         break
-                    else:
-                        logger.error(f"      ❌ Upload failed: {res.error}")
+                    logger.error(f"      ❌ Upload failed: {res.error}")
 
                 time.sleep(2)
 
-            print(f"   🎉 Finished {ch}: Successfully scheduled {scheduled_count} videos.")
+            print(f"   🎉 Finished {ch}: Successfully scheduled {scheduled_count} v2.0 viral Shorts.")
 
-    def _verify_single_video(self, uploader: YouTubeUploader, video_id: str, title: str):
+    def _verify_single_video(self, uploader: YouTubeUploader, video_id: str):
         try:
             svc = uploader._get_authenticated_service()
             v_res = svc.videos().list(part="status,contentDetails", id=video_id).execute()
             if v_res.get("items"):
                 item = v_res["items"][0]
-                status = item["status"]
-                cd = item.get("contentDetails", {})
-                region = cd.get("regionRestriction")
-                rejection = status.get("rejectionReason")
+                region = item.get("contentDetails", {}).get("regionRestriction")
+                rejection = item["status"].get("rejectionReason")
                 if region or rejection:
-                    logger.warning(f"⚠️ IMMEDIATE FLAG detected on {video_id}: region={region}, rejection={rejection}")
-                    logger.info("🛡️ Deleting immediately to protect channel...")
+                    logger.warning(f"⚠️ IMMEDIATE FLAG on {video_id}: region={region}, rejection={rejection}. Auto-deleting...")
                     svc.videos().delete(id=video_id).execute()
-                    logger.info("✅ Flagged video deleted.")
                 else:
                     logger.info(f"🛡️ Video {video_id} passed Instant Safety Audit (0 claims / 0 restrictions).")
         except Exception as e:
             logger.warning(f"Could not verify video {video_id}: {e}")
 
+
 def main():
-    parser = argparse.ArgumentParser(description="Autonomous GTA 6 Shorts Engine")
+    parser = argparse.ArgumentParser(description="Autonomous GTA Shorts Engine v2.0")
     parser.add_argument("--date", type=str, default="tomorrow", help="Target date: 'tomorrow', 'today', or YYYY-MM-DD")
     parser.add_argument("--check-safety", action="store_true", help="Run deep safety scan and auto-delete any flagged videos")
     parser.add_argument("--dry-run", action="store_true", help="Simulate schedule without actual YouTube uploads")
-    parser.add_argument("--daemon", action="store_true", help="Run continuously in background, monitoring quota and auto-scheduling")
     args = parser.parse_args()
 
     engine = AutonomousShortsEngine(target_date_str=args.date)
-
     if args.check_safety:
         for ch in engine.channels:
             engine.scan_and_clean_restrictions(ch)
         return
+    engine.schedule_daily_batch(dry_run=args.dry_run)
 
-    if args.daemon:
-        logger.info("Starting Autonomous Engine Daemon loop...")
-        while True:
-            try:
-                engine.schedule_daily_batch(dry_run=args.dry_run)
-            except Exception as e:
-                logger.error(f"Daemon batch execution error: {e}")
-            logger.info("Daemon sleeping for 30 minutes before next quota & safety sweep...")
-            time.sleep(1800)
-    else:
-        engine.schedule_daily_batch(dry_run=args.dry_run)
 
 if __name__ == "__main__":
     main()

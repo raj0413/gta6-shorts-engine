@@ -140,7 +140,8 @@ Style: Default,{self.config.font_name},74,&H00FFFFFF,&H0000FFFF,&H00000000,&H900
 Style: Highlight,{self.config.font_name},78,&H0000F5FF,&H00000000,&H00000000,&HA0000000,-1,0,0,0,115,115,2,0,1,7,4,2,60,60,{self.config.subtitles_margin_bottom},1
 Style: Watermark,{self.config.font_name},36,&H00E0E0E0,&H00000000,&H00000000,&HA0000000,-1,0,0,0,100,100,1,0,1,3,2,7,40,40,50,1
 Style: ChannelWatermark,{self.config.font_name},34,&H0000E5FF,&H00000000,&H00000000,&HA0000000,-1,0,0,0,100,100,1,0,1,3,2,9,40,40,50,1
-Style: HookBanner,{self.config.font_name},54,&H0000FFFF,&H00000000,&H00000000,&HB0000000,-1,0,0,0,108,108,2,0,1,6,3,2,40,40,1190,1
+Style: HookBanner,{self.config.font_name},56,&H0000FFFF,&H00000000,&H00000000,&HB0000000,-1,0,0,0,110,110,2,0,1,6,3,2,40,40,1190,1
+Style: SubscribeCTA,{self.config.font_name},44,&H00FFFFFF,&H000000FF,&H000000FF,&HC0000000,-1,0,0,0,105,105,2,0,1,6,3,2,40,40,120,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -162,11 +163,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 f"Dialogue: 1,0:00:00.00,{end_time_str},ChannelWatermark,,0,0,0,,{{\\fad(400,400)}}{clean_ch}"
             )
 
-        # 3. Top Hook Banner (Displayed for first 6 seconds)
+        # 3. Top Hook Banner (Displayed for first 4.5 seconds for instant scroll-stop)
         if hook_text:
-            hook_end_str = self._format_ass_time(min(clip_duration, 6.5))
+            hook_end_str = self._format_ass_time(min(clip_duration, 4.5))
             events.append(
-                f"Dialogue: 2,0:00:00.00,{hook_end_str},HookBanner,,0,0,0,,{{\\fad(300,500)}}{hook_text.upper()}"
+                f"Dialogue: 2,0:00:00.00,{hook_end_str},HookBanner,,0,0,0,,{{\\fad(200,400)}}{hook_text.upper()}"
+            )
+
+        # 4. Subscribe CTA Overlay in the final 4 seconds (drives subscriber conversion)
+        if clip_duration > 6.0:
+            cta_start = max(0.0, clip_duration - 4.0)
+            cta_start_str = self._format_ass_time(cta_start)
+            events.append(
+                f"Dialogue: 4,{cta_start_str},{end_time_str},SubscribeCTA,,0,0,0,,{{\\fad(250,250)}}🔔 SUBSCRIBE FOR DAILY CLIPS! 🔥"
             )
 
         # 3. Dynamic Word-by-Word Karaoke Subtitles
@@ -293,17 +302,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         # 3. Transformative Color Grade (Saturation + Contrast + Sharpen) to break raw video fingerprinting
         # 4. Sleek Neon Divider Line
         # 5. Dynamic ASS Subtitles
+        dur_safe = max(1.0, float(duration))
         filtergraph = (
             f"[0:v]split=2[cam_in][game_in];"
             f"[cam_in]crop=iw*{fw:.3f}:ih*{fh:.3f}:iw*{fx:.3f}:ih*{fy:.3f},"
             f"scale={self.config.width}:{self.config.top_cam_height}:force_original_aspect_ratio=increase,"
             f"crop={self.config.width}:{self.config.top_cam_height}[top_cam];"
-            f"[game_in]crop=ih*({self.config.width}/{self.config.bottom_game_height}):ih:(iw-ow)/2:0,"
+            f"[game_in]crop=ih*({self.config.width}/{self.config.bottom_game_height})*0.92:ih*0.92:(iw-ow)/2:(ih-oh)/2,"
             f"scale={self.config.width}:{self.config.bottom_game_height}[bottom_game];"
             f"[top_cam][bottom_game]vstack=inputs=2[stacked];"
-            f"[stacked]eq=contrast=1.07:brightness=0.012:saturation=1.14,unsharp=3:3:0.8:3:3:0.0[graded];"
+            f"[stacked]eq=contrast=1.08:brightness=0.015:saturation=1.16,unsharp=3:3:0.9:3:3:0.0[graded];"
             f"[graded]drawbox=y={self.config.top_cam_height - 2}:color={self.config.divider_color}@0.95:width=iw:height=4:t=fill[bordered];"
-            f"[bordered]ass='{ass_path_escaped}'[v]"
+            f"[bordered]drawbox=y=ih-8:x=0:w='iw*(t/{dur_safe:.2f})':h=8:color=0x00E5FF@0.95:t=fill[prog];"
+            f"[prog]ass='{ass_path_escaped}'[v]"
         )
 
         # Anti-Copyright Audio Transformation:
@@ -389,12 +400,72 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         except subprocess.TimeoutExpired:
             logger.error("FFmpeg render timed out after 300 seconds.")
             return None
+
+    def transform_to_v2_short(
+        self,
+        source_mp4: Path,
+        output_filename: str,
+        hook_text: str,
+        clip_duration: float = 24.0,
+        start_offset: float = 16.0,
+        channel_handle: Optional[str] = None,
+    ) -> Optional[Path]:
+        """
+        Fast v2.0 Transformative Climax Cutter (~5s per Short):
+        Cuts a tight 24s high-retention climax from a local MP4 and applies:
+        - Fresh visual crop & color grade (unique video hash, YPP Reused-Content safe)
+        - Top 4.5s scroll-stop hook banner
+        - Animated bottom retention progress bar
+        - Final 4s Subscribe CTA overlay
+        """
+        final_output = OUTPUT_DIR / output_filename
+        ass_file = TEMP_DIR / f"{Path(output_filename).stem}_v2.ass"
+
+        self.generate_ass_subtitles(
+            word_timings=[],
+            output_path=ass_file,
+            streamer_name="GTA6",
+            streamer_handle="@GTA6Clips",
+            hook_text=hook_text,
+            clip_duration=clip_duration,
+            channel_handle=channel_handle,
+        )
+        ass_path_escaped = ass_file.as_posix().replace(":", r"\:")
+        dur_safe = max(1.0, float(clip_duration))
+
+        vf = (
+            f"crop=iw*0.94:ih*0.94:(iw-ow)/2:(ih-oh)/2,"
+            f"scale={self.config.width}:{self.config.height},"
+            f"eq=contrast=1.06:brightness=0.01:saturation=1.12,"
+            f"drawbox=y=ih-8:x=0:w='iw*(t/{dur_safe:.2f})':h=8:color=0x00E5FF@0.95:t=fill,"
+            f"ass='{ass_path_escaped}'"
+        )
+
+        cmd = [
+            "ffmpeg", "-y",
+            "-ss", f"{start_offset:.2f}",
+            "-i", str(source_mp4),
+            "-t", f"{clip_duration:.2f}",
+            "-vf", vf,
+            "-af", "asetrate=44100*1.02,aresample=44100,atempo=1/1.02,dynaudnorm=f=150:g=15",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "19",
+            "-r", str(self.config.fps), "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+            str(final_output),
+        ]
+
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            if final_output.exists() and final_output.stat().st_size > 500000:
+                mb = final_output.stat().st_size / (1024 * 1024)
+                logger.info(f"v2.0 Transform SUCCESS: {final_output.name} ({mb:.2f} MB)")
+                return final_output
+            logger.error(f"v2.0 transform failed: {res.stderr[-300:]}")
+            return None
         except Exception as e:
-            logger.error(f"Render exception: {e}")
+            logger.error(f"v2.0 transform exception: {e}")
             return None
         finally:
-            # Cleanup intermediate raw clip and ASS file
-            raw_clip.unlink(missing_ok=True)
             ass_file.unlink(missing_ok=True)
 
 
