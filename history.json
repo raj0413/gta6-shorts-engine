@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-01T18:42:08.767357+00:00",
+  "last_updated": "2026-12-01T19:52:49.197108+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -518,6 +518,54 @@
           "created_at": "2026-12-01T18:42:08.767357+00:00"
         }
       ]
+    },
+    "short_VicePulse_IShowSpeed_v2_20261203_s1.mp4": {
+      "streamer": "IShowSpeed",
+      "title": "Speed actually pulled this off?! 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-01T19:52:29.524876+00:00",
+      "clips": [
+        {
+          "start": 14.0,
+          "end": 40.0,
+          "duration": 26.0,
+          "short_title": "Speed actually pulled this off?! 🤯🔥 #Shorts",
+          "short_id": "VicePulse:mrgz96aSQJ4",
+          "viral_score": 9,
+          "created_at": "2026-12-01T19:52:29.524876+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_CarryisLive_v2_20261203_s2.mp4": {
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Insane 1% Luck Escape! 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-01T19:52:37.190578+00:00",
+      "clips": [
+        {
+          "start": 19.0,
+          "end": 45.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive’s Insane 1% Luck Escape! 🤯🔥 #Shorts",
+          "short_id": "VicePulse:0iSWwYd7GbM",
+          "viral_score": 9,
+          "created_at": "2026-12-01T19:52:37.190578+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_GamerFleet_v2_20261203_s3.mp4": {
+      "streamer": "GamerFleet",
+      "title": "GamerFleet’s Impossible GTA Escape 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-01T19:52:49.197108+00:00",
+      "clips": [
+        {
+          "start": 10.0,
+          "end": 36.0,
+          "duration": 26.0,
+          "short_title": "GamerFleet’s Impossible GTA Escape 🤯🔥 #Shorts",
+          "short_id": "VicePulse:UQCKF-Eumuk",
+          "viral_score": 9,
+          "created_at": "2026-12-01T19:52:49.197108+00:00"
+        }
+      ]
     }
   },
   "clips_published": [
@@ -1007,6 +1055,30 @@
       "streamer": "CarryisLive",
       "title": "Wait Until You See CarryMinati's Reaction 😭 #Shorts",
       "published_at": "2026-12-01T18:42:08.767357+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_IShowSpeed_v2_20261203_s1.mp4",
+      "short_id": "VicePulse:mrgz96aSQJ4",
+      "streamer": "IShowSpeed",
+      "title": "Speed actually pulled this off?! 🤯🔥 #Shorts",
+      "published_at": "2026-12-01T19:52:29.524876+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_CarryisLive_v2_20261203_s2.mp4",
+      "short_id": "VicePulse:0iSWwYd7GbM",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Insane 1% Luck Escape! 🤯🔥 #Shorts",
+      "published_at": "2026-12-01T19:52:37.190578+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_GamerFleet_v2_20261203_s3.mp4",
+      "short_id": "VicePulse:UQCKF-Eumuk",
+      "streamer": "GamerFleet",
+      "title": "GamerFleet’s Impossible GTA Escape 🤯🔥 #Shorts",
+      "published_at": "2026-12-01T19:52:49.197108+00:00",
       "viral_score": 9
     }
   ]
