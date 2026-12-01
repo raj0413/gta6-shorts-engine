@@ -237,7 +237,66 @@ class AutonomousShortsEngine:
                 sources = [p for p in OUTPUT_DIR.glob("short_*.mp4") if "_v2_" not in p.name and p.stat().st_size > 1_000_000]
 
             if not sources:
-                logger.error(f"No source MP4s available in output/ for {ch}.")
+                logger.warning(f"No local source MP4s in output/ for {ch} (Cloud mode). Using direct YouTube slice render...")
+                cloud_vods = [
+                    ("CarryisLive", "@CarryisLive", "https://www.youtube.com/watch?v=irNhWMG560k", "irNhWMG560k", [0.005, 0.335, 0.20, 0.245]),
+                    ("GamerFleet", "@GamerFleet", "https://www.youtube.com/watch?v=h3qEwM6k074", "h3qEwM6k074", [0.72, 0.0, 0.28, 0.28]),
+                    ("IShowSpeed", "@IShowSpeed", "https://www.youtube.com/watch?v=kR8bhkVAgBY", "kR8bhkVAgBY", [0.70, 0.03, 0.28, 0.36]),
+                ]
+                scheduled_count = 0
+                for idx, slot_info in enumerate(TARGET_SLOTS):
+                    slot_name = slot_info["slot_name"]
+                    slot_dt_ist = datetime(
+                        year=self.target_date.year,
+                        month=self.target_date.month,
+                        day=self.target_date.day,
+                        hour=slot_info["hour"],
+                        minute=slot_info["minute"],
+                        tzinfo=ist_tz,
+                    )
+                    publish_at_utc = slot_dt_ist.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    creator, handle, stream_url, vid_id, fbox = cloud_vods[idx % len(cloud_vods)]
+                    hook_text, title = self._generate_curiosity_hook_and_title(creator, existing_titles_lower)
+                    existing_titles_lower.add(title.lower())
+                    start_t = float(random.randint(300, 3000))
+                    if dry_run:
+                        print(f"   📅 [{slot_name}] [DRY-RUN Cloud] {creator} -> {title}")
+                        scheduled_count += 1
+                        continue
+                    rendered_v2 = self.renderer.render_short(
+                        video_url=stream_url,
+                        video_id=vid_id,
+                        start_time=start_t,
+                        duration=self.clip_duration,
+                        streamer_name=creator,
+                        streamer_handle=handle,
+                        facecam_box=fbox,
+                        hook_text=hook_text,
+                        word_timings=[],
+                        channel_name=ch,
+                        channel_handle=ch_handle,
+                    )
+                    if not rendered_v2 or not rendered_v2.exists():
+                        logger.warning(f"      ❌ Cloud render failed for {vid_id}. Skipping.")
+                        continue
+                    res = u.upload_short(
+                        video_path=rendered_v2,
+                        title=title,
+                        streamer_name=creator,
+                        streamer_handle=handle,
+                        stream_url=stream_url,
+                        description=f"{title}\n\nCredit: {handle}\nSubscribe for daily GTA viral clips! #GTA #Shorts #Gaming",
+                        tags=["GTA", "GTA 6", "Shorts", creator, "Gaming", "Viral", "Funny"],
+                        publish_at=publish_at_utc,
+                    )
+                    if res.success:
+                        print(f"      ✅ SUCCESS! Scheduled Video ID: {res.video_id} -> {res.short_url}")
+                        scheduled_count += 1
+                        self._verify_single_video(u, res.video_id)
+                    elif "uploadLimitExceeded" in str(res.error):
+                        logger.warning(f"      ⚠️ Hit YouTube daily upload limit for {ch}.")
+                        break
+                print(f"   🎉 Finished {ch} (Cloud): Scheduled {scheduled_count} v2.0 viral Shorts.")
                 continue
 
             random.seed(int(date_tag) + (11 if "Vice" in ch else 22))
