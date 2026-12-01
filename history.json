@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-30T11:08:50.652753+00:00",
+  "last_updated": "2026-12-01T18:42:08.767357+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -452,6 +452,70 @@
           "short_id": "VicePulse:DQGpiWE_h8Y,LEONIDA 6:dsWywY6GEuw",
           "viral_score": 8,
           "created_at": "2026-11-30T11:08:50.652753+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_IShowSpeed_v2_20261202_s1.mp4": {
+      "streamer": "IShowSpeed",
+      "title": "IShowSpeed's Scream Scared Everyone At 0:15 💀 #Shorts",
+      "first_scouted": "2026-12-01T18:33:22.059103+00:00",
+      "clips": [
+        {
+          "start": 14.0,
+          "end": 40.0,
+          "duration": 26.0,
+          "short_title": "IShowSpeed's Scream Scared Everyone At 0:15 💀 #Shorts",
+          "short_id": "LEONIDA 6:thkI4YPrsBM",
+          "viral_score": 9,
+          "created_at": "2026-12-01T18:33:22.059103+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_GamerFleet_v2_20261202_s2.mp4": {
+      "streamer": "GamerFleet",
+      "title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts",
+      "first_scouted": "2026-12-01T18:34:17.777910+00:00",
+      "clips": [
+        {
+          "start": 19.0,
+          "end": 45.0,
+          "duration": 26.0,
+          "short_title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts",
+          "short_id": "LEONIDA 6:7otLfKLVy7o",
+          "viral_score": 9,
+          "created_at": "2026-12-01T18:34:17.777910+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_CarryisLive_v2_20261202_s3.mp4": {
+      "streamer": "CarryisLive",
+      "title": "This GTA Glitch Broke CarryMinati's Brain 💀 #Shorts",
+      "first_scouted": "2026-12-01T18:36:06.195863+00:00",
+      "clips": [
+        {
+          "start": 10.0,
+          "end": 36.0,
+          "duration": 26.0,
+          "short_title": "This GTA Glitch Broke CarryMinati's Brain 💀 #Shorts",
+          "short_id": "LEONIDA 6:azFHjfvglo0",
+          "viral_score": 9,
+          "created_at": "2026-12-01T18:36:06.195863+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_CarryisLive_v2_20261202_s3.mp4": {
+      "streamer": "CarryisLive",
+      "title": "Wait Until You See CarryMinati's Reaction 😭 #Shorts",
+      "first_scouted": "2026-12-01T18:42:08.767357+00:00",
+      "clips": [
+        {
+          "start": 10.0,
+          "end": 36.0,
+          "duration": 26.0,
+          "short_title": "Wait Until You See CarryMinati's Reaction 😭 #Shorts",
+          "short_id": "VicePulse:a4-G9UJZS08",
+          "viral_score": 9,
+          "created_at": "2026-12-01T18:42:08.767357+00:00"
         }
       ]
     }
@@ -912,6 +976,38 @@
       "title": "GTA 6 IS ABSOLUTELY BROKEN! 💀🔥",
       "published_at": "2026-11-30T11:08:50.652753+00:00",
       "viral_score": 8
+    },
+    {
+      "video_id": "short_LEONIDA_6_IShowSpeed_v2_20261202_s1.mp4",
+      "short_id": "LEONIDA 6:thkI4YPrsBM",
+      "streamer": "IShowSpeed",
+      "title": "IShowSpeed's Scream Scared Everyone At 0:15 💀 #Shorts",
+      "published_at": "2026-12-01T18:33:22.059103+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_GamerFleet_v2_20261202_s2.mp4",
+      "short_id": "LEONIDA 6:7otLfKLVy7o",
+      "streamer": "GamerFleet",
+      "title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts",
+      "published_at": "2026-12-01T18:34:17.777910+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_CarryisLive_v2_20261202_s3.mp4",
+      "short_id": "LEONIDA 6:azFHjfvglo0",
+      "streamer": "CarryisLive",
+      "title": "This GTA Glitch Broke CarryMinati's Brain 💀 #Shorts",
+      "published_at": "2026-12-01T18:36:06.195863+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_CarryisLive_v2_20261202_s3.mp4",
+      "short_id": "VicePulse:a4-G9UJZS08",
+      "streamer": "CarryisLive",
+      "title": "Wait Until You See CarryMinati's Reaction 😭 #Shorts",
+      "published_at": "2026-12-01T18:42:08.767357+00:00",
+      "viral_score": 9
     }
   ]
 }

@@ -448,14 +448,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             "-t", f"{clip_duration:.2f}",
             "-vf", vf,
             "-af", "asetrate=44100*1.02,aresample=44100,atempo=1/1.02,dynaudnorm=f=150:g=15",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "19",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
             "-r", str(self.config.fps), "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
             str(final_output),
         ]
 
         try:
-            res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
             if final_output.exists() and final_output.stat().st_size > 500000:
                 mb = final_output.stat().st_size / (1024 * 1024)
                 logger.info(f"v2.0 Transform SUCCESS: {final_output.name} ({mb:.2f} MB)")
