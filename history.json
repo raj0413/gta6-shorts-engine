@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-02T11:17:36.137707+00:00",
+  "last_updated": "2026-12-03T01:02:15.187286+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -641,6 +641,54 @@
           "created_at": "2026-12-02T03:21:36.624942+00:00"
         }
       ]
+    },
+    "short_VicePulse_CarryisLive_v2_20261204_s1.mp4": {
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Insane GTA Escape! 🤯🚔 #Shorts",
+      "first_scouted": "2026-12-03T01:01:51.715836+00:00",
+      "clips": [
+        {
+          "start": 14.0,
+          "end": 40.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive’s Insane GTA Escape! 🤯🚔 #Shorts",
+          "short_id": "VicePulse:qfrAjeMD7QM",
+          "viral_score": 9,
+          "created_at": "2026-12-03T01:01:51.715836+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_IShowSpeed_v2_20261204_s2.mp4": {
+      "streamer": "IShowSpeed",
+      "title": "Speed actually did this in GTA?! 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-03T01:02:01.564010+00:00",
+      "clips": [
+        {
+          "start": 19.0,
+          "end": 45.0,
+          "duration": 26.0,
+          "short_title": "Speed actually did this in GTA?! 🤯🔥 #Shorts",
+          "short_id": "VicePulse:PTlU0Ea653s",
+          "viral_score": 9,
+          "created_at": "2026-12-03T01:02:01.564010+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_GamerFleet_v2_20261204_s3.mp4": {
+      "streamer": "GamerFleet",
+      "title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts",
+      "first_scouted": "2026-12-03T01:02:15.187286+00:00",
+      "clips": [
+        {
+          "start": 10.0,
+          "end": 36.0,
+          "duration": 26.0,
+          "short_title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts",
+          "short_id": "VicePulse:VMfPWo38qYM",
+          "viral_score": 9,
+          "created_at": "2026-12-03T01:02:15.187286+00:00"
+        }
+      ]
     }
   },
   "clips_published": [
@@ -1202,6 +1250,30 @@
       "streamer": "GamerFleet",
       "title": "GamerFleet’s impossible escape 😱🔥 #Shorts",
       "published_at": "2026-12-02T11:17:36.137707+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_CarryisLive_v2_20261204_s1.mp4",
+      "short_id": "VicePulse:qfrAjeMD7QM",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Insane GTA Escape! 🤯🚔 #Shorts",
+      "published_at": "2026-12-03T01:01:51.715836+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_IShowSpeed_v2_20261204_s2.mp4",
+      "short_id": "VicePulse:PTlU0Ea653s",
+      "streamer": "IShowSpeed",
+      "title": "Speed actually did this in GTA?! 🤯🔥 #Shorts",
+      "published_at": "2026-12-03T01:02:01.564010+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_GamerFleet_v2_20261204_s3.mp4",
+      "short_id": "VicePulse:VMfPWo38qYM",
+      "streamer": "GamerFleet",
+      "title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts",
+      "published_at": "2026-12-03T01:02:15.187286+00:00",
       "viral_score": 9
     }
   ]
