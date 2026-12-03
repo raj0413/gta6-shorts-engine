@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-03T01:02:15.187286+00:00",
+  "last_updated": "2026-12-03T08:04:14.845383+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -655,6 +655,15 @@
           "short_id": "VicePulse:qfrAjeMD7QM",
           "viral_score": 9,
           "created_at": "2026-12-03T01:01:51.715836+00:00"
+        },
+        {
+          "start": 14.0,
+          "end": 40.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive’s Impossible Escape? 🤯🎮 #Shorts",
+          "short_id": "VicePulse:HYKvfRJ95nQ",
+          "viral_score": 9,
+          "created_at": "2026-12-03T08:03:50.163872+00:00"
         }
       ]
     },
@@ -687,6 +696,38 @@
           "short_id": "VicePulse:VMfPWo38qYM",
           "viral_score": 9,
           "created_at": "2026-12-03T01:02:15.187286+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_GamerFleet_v2_20261204_s2.mp4": {
+      "streamer": "GamerFleet",
+      "title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 (44) #Shorts",
+      "first_scouted": "2026-12-03T08:03:59.987513+00:00",
+      "clips": [
+        {
+          "start": 19.0,
+          "end": 45.0,
+          "duration": 26.0,
+          "short_title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 (44) #Shorts",
+          "short_id": "VicePulse:zUWWSnh3Ltw",
+          "viral_score": 9,
+          "created_at": "2026-12-03T08:03:59.987513+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_CarryisLive_v2_20261204_s3.mp4": {
+      "streamer": "CarryisLive",
+      "title": "CarryMinati’s Most Chaotic GTA Escape! 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-03T08:04:14.845383+00:00",
+      "clips": [
+        {
+          "start": 10.0,
+          "end": 36.0,
+          "duration": 26.0,
+          "short_title": "CarryMinati’s Most Chaotic GTA Escape! 🤯🔥 #Shorts",
+          "short_id": "VicePulse:uiSR2fQZh9s",
+          "viral_score": 9,
+          "created_at": "2026-12-03T08:04:14.845383+00:00"
         }
       ]
     }
@@ -1274,6 +1315,30 @@
       "streamer": "GamerFleet",
       "title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts",
       "published_at": "2026-12-03T01:02:15.187286+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_CarryisLive_v2_20261204_s1.mp4",
+      "short_id": "VicePulse:HYKvfRJ95nQ",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Impossible Escape? 🤯🎮 #Shorts",
+      "published_at": "2026-12-03T08:03:50.163872+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_GamerFleet_v2_20261204_s2.mp4",
+      "short_id": "VicePulse:zUWWSnh3Ltw",
+      "streamer": "GamerFleet",
+      "title": "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 (44) #Shorts",
+      "published_at": "2026-12-03T08:03:59.987513+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_CarryisLive_v2_20261204_s3.mp4",
+      "short_id": "VicePulse:uiSR2fQZh9s",
+      "streamer": "CarryisLive",
+      "title": "CarryMinati’s Most Chaotic GTA Escape! 🤯🔥 #Shorts",
+      "published_at": "2026-12-03T08:04:14.845383+00:00",
       "viral_score": 9
     }
   ]
