@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-05T15:55:58.871409+00:00",
+  "last_updated": "2026-12-05T20:54:29.562303+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -965,6 +965,54 @@
           "created_at": "2026-12-05T15:55:58.871409+00:00"
         }
       ]
+    },
+    "short_VicePulse_CarryisLive_v2_20261207_s1.mp4": {
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Insane GTA Escape! 😱🏎️ #Shorts",
+      "first_scouted": "2026-12-05T20:54:01.904086+00:00",
+      "clips": [
+        {
+          "start": 14.0,
+          "end": 40.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive’s Insane GTA Escape! 😱🏎️ #Shorts",
+          "short_id": "VicePulse:_krc02bc1iU",
+          "viral_score": 9,
+          "created_at": "2026-12-05T20:54:01.904086+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_IShowSpeed_v2_20261207_s2.mp4": {
+      "streamer": "IShowSpeed",
+      "title": "IShowSpeed’s Most Unhinged GTA Escape 💀🔥 #Shorts",
+      "first_scouted": "2026-12-05T20:54:11.929279+00:00",
+      "clips": [
+        {
+          "start": 19.0,
+          "end": 45.0,
+          "duration": 26.0,
+          "short_title": "IShowSpeed’s Most Unhinged GTA Escape 💀🔥 #Shorts",
+          "short_id": "VicePulse:rjfTzyKMP60",
+          "viral_score": 9,
+          "created_at": "2026-12-05T20:54:11.929279+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_GamerFleet_v2_20261207_s3.mp4": {
+      "streamer": "GamerFleet",
+      "title": "GamerFleet’s Insane 1% Escape 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-05T20:54:29.562303+00:00",
+      "clips": [
+        {
+          "start": 10.0,
+          "end": 36.0,
+          "duration": 26.0,
+          "short_title": "GamerFleet’s Insane 1% Escape 🤯🔥 #Shorts",
+          "short_id": "VicePulse:Q0eFLnyF0Us",
+          "viral_score": 9,
+          "created_at": "2026-12-05T20:54:29.562303+00:00"
+        }
+      ]
     }
   },
   "clips_published": [
@@ -1702,6 +1750,30 @@
       "streamer": "GamerFleet",
       "title": "How Did GamerFleet Lose Everything In 10s?! 😱 (32) #Shorts",
       "published_at": "2026-12-05T15:55:58.871409+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_CarryisLive_v2_20261207_s1.mp4",
+      "short_id": "VicePulse:_krc02bc1iU",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Insane GTA Escape! 😱🏎️ #Shorts",
+      "published_at": "2026-12-05T20:54:01.904086+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_IShowSpeed_v2_20261207_s2.mp4",
+      "short_id": "VicePulse:rjfTzyKMP60",
+      "streamer": "IShowSpeed",
+      "title": "IShowSpeed’s Most Unhinged GTA Escape 💀🔥 #Shorts",
+      "published_at": "2026-12-05T20:54:11.929279+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_GamerFleet_v2_20261207_s3.mp4",
+      "short_id": "VicePulse:Q0eFLnyF0Us",
+      "streamer": "GamerFleet",
+      "title": "GamerFleet’s Insane 1% Escape 🤯🔥 #Shorts",
+      "published_at": "2026-12-05T20:54:29.562303+00:00",
       "viral_score": 9
     }
   ]
