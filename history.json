@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-04T21:12:38.602089+00:00",
+  "last_updated": "2026-12-05T11:09:18.482728+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -849,6 +849,15 @@
           "short_id": "VicePulse:guXCENx8-_s",
           "viral_score": 9,
           "created_at": "2026-12-04T21:12:10.713332+00:00"
+        },
+        {
+          "start": 14.0,
+          "end": 40.0,
+          "duration": 26.0,
+          "short_title": "GamerFleet’s Impossible Escape?! 🤯🔥 #Shorts",
+          "short_id": "VicePulse:sHme1nCjTK8",
+          "viral_score": 9,
+          "created_at": "2026-12-05T11:08:50.047318+00:00"
         }
       ]
     },
@@ -881,6 +890,38 @@
           "short_id": "VicePulse:Yco_dVIrlYA",
           "viral_score": 9,
           "created_at": "2026-12-04T21:12:38.602089+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_CarryisLive_v2_20261206_s2.mp4": {
+      "streamer": "CarryisLive",
+      "title": "CarryisLive finally loses it here! 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-05T11:09:00.984757+00:00",
+      "clips": [
+        {
+          "start": 19.0,
+          "end": 45.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive finally loses it here! 🤯🔥 #Shorts",
+          "short_id": "VicePulse:psIjNi3sTZA",
+          "viral_score": 9,
+          "created_at": "2026-12-05T11:09:00.984757+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_IShowSpeed_v2_20261206_s3.mp4": {
+      "streamer": "IShowSpeed",
+      "title": "How Did IShowSpeed Break The Game So Fast?! 😱 #Shorts",
+      "first_scouted": "2026-12-05T11:09:18.482728+00:00",
+      "clips": [
+        {
+          "start": 10.0,
+          "end": 36.0,
+          "duration": 26.0,
+          "short_title": "How Did IShowSpeed Break The Game So Fast?! 😱 #Shorts",
+          "short_id": "VicePulse:A0VvgxNi8vg",
+          "viral_score": 9,
+          "created_at": "2026-12-05T11:09:18.482728+00:00"
         }
       ]
     }
@@ -1572,6 +1613,30 @@
       "streamer": "CarryisLive",
       "title": "This GTA Glitch Broke CarryMinati's Brain 💀 (58) #Shorts",
       "published_at": "2026-12-04T21:12:38.602089+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_GamerFleet_v2_20261206_s1.mp4",
+      "short_id": "VicePulse:sHme1nCjTK8",
+      "streamer": "GamerFleet",
+      "title": "GamerFleet’s Impossible Escape?! 🤯🔥 #Shorts",
+      "published_at": "2026-12-05T11:08:50.047318+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_CarryisLive_v2_20261206_s2.mp4",
+      "short_id": "VicePulse:psIjNi3sTZA",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive finally loses it here! 🤯🔥 #Shorts",
+      "published_at": "2026-12-05T11:09:00.984757+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_IShowSpeed_v2_20261206_s3.mp4",
+      "short_id": "VicePulse:A0VvgxNi8vg",
+      "streamer": "IShowSpeed",
+      "title": "How Did IShowSpeed Break The Game So Fast?! 😱 #Shorts",
+      "published_at": "2026-12-05T11:09:18.482728+00:00",
       "viral_score": 9
     }
   ]
