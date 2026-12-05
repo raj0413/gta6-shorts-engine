@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-05T11:09:18.482728+00:00",
+  "last_updated": "2026-12-05T15:55:58.871409+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -874,6 +874,15 @@
           "short_id": "VicePulse:wnJCjTeFvw8",
           "viral_score": 9,
           "created_at": "2026-12-04T21:12:22.264459+00:00"
+        },
+        {
+          "start": 19.0,
+          "end": 45.0,
+          "duration": 26.0,
+          "short_title": "IShowSpeed's Scream Scared Everyone At 0:15 💀 #Shorts",
+          "short_id": "VicePulse:MXrOdGzTJDQ",
+          "viral_score": 9,
+          "created_at": "2026-12-05T15:55:46.063210+00:00"
         }
       ]
     },
@@ -922,6 +931,38 @@
           "short_id": "VicePulse:A0VvgxNi8vg",
           "viral_score": 9,
           "created_at": "2026-12-05T11:09:18.482728+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_CarryisLive_v2_20261206_s1.mp4": {
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Impossible GTA Escape 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-05T15:55:32.972923+00:00",
+      "clips": [
+        {
+          "start": 14.0,
+          "end": 40.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive’s Impossible GTA Escape 🤯🔥 #Shorts",
+          "short_id": "VicePulse:7UdB5n2kJmg",
+          "viral_score": 9,
+          "created_at": "2026-12-05T15:55:32.972923+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_GamerFleet_v2_20261206_s3.mp4": {
+      "streamer": "GamerFleet",
+      "title": "How Did GamerFleet Lose Everything In 10s?! 😱 (32) #Shorts",
+      "first_scouted": "2026-12-05T15:55:58.871409+00:00",
+      "clips": [
+        {
+          "start": 10.0,
+          "end": 36.0,
+          "duration": 26.0,
+          "short_title": "How Did GamerFleet Lose Everything In 10s?! 😱 (32) #Shorts",
+          "short_id": "VicePulse:lzpKPvSHBc0",
+          "viral_score": 9,
+          "created_at": "2026-12-05T15:55:58.871409+00:00"
         }
       ]
     }
@@ -1637,6 +1678,30 @@
       "streamer": "IShowSpeed",
       "title": "How Did IShowSpeed Break The Game So Fast?! 😱 #Shorts",
       "published_at": "2026-12-05T11:09:18.482728+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_CarryisLive_v2_20261206_s1.mp4",
+      "short_id": "VicePulse:7UdB5n2kJmg",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive’s Impossible GTA Escape 🤯🔥 #Shorts",
+      "published_at": "2026-12-05T15:55:32.972923+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_IShowSpeed_v2_20261206_s2.mp4",
+      "short_id": "VicePulse:MXrOdGzTJDQ",
+      "streamer": "IShowSpeed",
+      "title": "IShowSpeed's Scream Scared Everyone At 0:15 💀 #Shorts",
+      "published_at": "2026-12-05T15:55:46.063210+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_GamerFleet_v2_20261206_s3.mp4",
+      "short_id": "VicePulse:lzpKPvSHBc0",
+      "streamer": "GamerFleet",
+      "title": "How Did GamerFleet Lose Everything In 10s?! 😱 (32) #Shorts",
+      "published_at": "2026-12-05T15:55:58.871409+00:00",
       "viral_score": 9
     }
   ]
