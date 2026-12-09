@@ -66,20 +66,31 @@ CURIOSITY_FALLBACK_HOOKS = {
         ("POLICE CAUGHT CARRYMINATI RED-HANDED! 🚨", "Why Did Police Arrest CarryMinati Immediately?! 🚨 #Shorts"),
         ("CARRYMINATI COULDN'T BELIEVE THIS GLITCH! 💀", "This GTA Glitch Broke CarryMinati's Brain 💀 #Shorts"),
         ("WAIT FOR CARRY'S REACTION AT THE END! 😭", "Wait Until You See CarryMinati's Reaction 😭 #Shorts"),
+        ("ONE MISTAKE COST CARRY EVERYTHING! 💀", "One Wrong Turn Ruined CarryMinati's Heist 💀 #Shorts"),
+        ("CARRYMINATI VS 5-STAR ARMY! 🔥", "Can CarryMinati Survive A 5-Star Police Chase?! 🔥 #Shorts"),
+        ("NOBODY EXPECTED THIS ENDING! 😱", "CarryMinati's Most Chaotic Ending Ever 😱 #Shorts"),
+        ("CARRY LOST HIS COOL COMPLETELY! 😂", "CarryMinati Lost It Over This GTA NPC 😂 #Shorts"),
     ],
     "GamerFleet": [
         ("GAMERFLEET GOT SCAMMED FOR EVERYTHING! 😱", "How Did GamerFleet Lose Everything In 10s?! 😱 #Shorts"),
-        ("IMPOSSIBLE STUNT BY GAMERFLEET! 🔥", "99% Players Fail This GTA Stunt — GamerFleet Didn't 🔥 #Shorts"),
+        ("IMPOSSIBLE STUNT BY GAMERFLEET! 🔥", "99% Players Fail This Impossible GTA Stunt 🔥 #Shorts"),
         ("GAMERFLEET'S WORST NIGHTMARE IN GTA! 💀", "GamerFleet's Worst Mistake In GTA History 💀 #Shorts"),
+        ("GAMERFLEET ESCAPED WITH 1% HP! 😱", "GamerFleet Escaped With 1 HP?! 😱 #Shorts"),
+        ("WAIT FOR THE CRASH AT 0:18! 💥", "Wait For GamerFleet's Crash At 0:18 💥 #Shorts"),
+        ("GAMERFLEET OUTSMARTED THE COPS! 🧠", "How Did GamerFleet Outsmart 5-Star Police?! 🧠 #Shorts"),
     ],
     "IShowSpeed": [
         ("SPEED BROKE THE GAME IN 3 SECONDS! 😱", "How Did IShowSpeed Break The Game So Fast?! 😱 #Shorts"),
         ("WAIT FOR SPEED'S SCREAM AT 0:15! 💀", "IShowSpeed's Scream Scared Everyone At 0:15 💀 #Shorts"),
         ("SPEED FOUND A SECRET NO ONE KNEW! 🔥", "The Secret IShowSpeed Found Is Insane! 🔥 #Shorts"),
+        ("SPEED DID WHAT TO THAT NPC?! 😭", "IShowSpeed Did Not Just Do That To An NPC 😭 #Shorts"),
+        ("SPEED'S FASTEST KARMA IN GTA! 💀", "IShowSpeed Got Instant Karma In 5 Seconds 💀 #Shorts"),
+        ("SPEED COULDN'T STOP LAUGHING HERE! 😂", "What Made IShowSpeed Laugh Like This?! 😂 #Shorts"),
     ],
     "xQc": [
         ("XQC'S IQ 1000 ESCAPE FROM COPS! 🚨", "How Did xQc Escape 5-Star Police Like This?! 🚨 #Shorts"),
         ("XQC LOST IT COMPLETELY HERE! 💀", "The Exact Moment xQc Lost His Mind 💀 #Shorts"),
+        ("XQC'S BANK HEIST WENT WRONG! 😱", "xQc's $10M Heist Went Horribly Wrong 😱 #Shorts"),
     ],
 }
 
@@ -174,7 +185,7 @@ class AutonomousShortsEngine:
                     f"Never use generic words like 'MOMENT #2' or 'CLIPS'. Make viewers curious to watch till the end. "
                     f'Return JSON only: {{"title": "...", "hook": "..."}}'
                 )
-                resp = client.models.generate_content(model="gemini-3.1-flash-lite", contents=prompt)
+                resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
                 txt = (resp.text or "").strip().replace("```json", "").replace("```", "").strip()
                 data = json.loads(txt)
                 t = data.get("title", "").strip()
@@ -182,15 +193,14 @@ class AutonomousShortsEngine:
                 if t and h and t.lower() not in existing_titles_lower:
                     return h, t
             except Exception as e:
-                logger.debug(f"Gemini fast title fallback ({e})")
+                logger.warning(f"Gemini title gen fallback ({e})")
 
-        pool = CURIOSITY_FALLBACK_HOOKS.get(creator, CURIOSITY_FALLBACK_HOOKS["CarryisLive"])
+        pool = list(CURIOSITY_FALLBACK_HOOKS.get(creator, CURIOSITY_FALLBACK_HOOKS["CarryisLive"]))
         random.shuffle(pool)
         for h, t in pool:
             if t.lower() not in existing_titles_lower:
                 return h, t
-        suffix = random.randint(10, 99)
-        return pool[0][0], f"{pool[0][1].replace('#Shorts', '').strip()} ({suffix}) #Shorts"
+        return pool[0][0], f"{pool[0][1].replace('#Shorts', '').strip()}! #Shorts"
 
     def _detect_creator(self, filename: str) -> Tuple[str, str, str]:
         if "CarryisLive" in filename:
@@ -303,6 +313,7 @@ class AutonomousShortsEngine:
             random.shuffle(sources)
 
             scheduled_count = 0
+            now_ist = datetime.now(ist_tz)
             for idx, slot_info in enumerate(TARGET_SLOTS):
                 slot_name = slot_info["slot_name"]
                 slot_dt_ist = datetime(
@@ -313,6 +324,9 @@ class AutonomousShortsEngine:
                     minute=slot_info["minute"],
                     tzinfo=ist_tz,
                 )
+                if slot_dt_ist <= now_ist + timedelta(minutes=10):
+                    logger.info(f"   ⏭️ Skipping past/imminent slot {slot_name} (already passed).")
+                    continue
                 publish_at_utc = slot_dt_ist.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
                 src_mp4 = sources[idx % len(sources)]
