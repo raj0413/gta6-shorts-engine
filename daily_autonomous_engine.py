@@ -1,14 +1,13 @@
 """
-daily_autonomous_engine.py (v2.0 — Viral Reach & Monetization Engine)
-======================================================================
-Upgraded for 1M+ Shorts Feed Reach & YPP Monetization Safety:
-  1. Optimal 3 Peak Slots/Day per channel (12:30 PM, 06:30 PM, 09:00 PM IST) — avoids spam throttle.
-  2. Fresh Live Discovery + Fast v2.0 Climax Transformer:
-     - Checks live streams via StreamScout; if none live, transforms fresh 24s high-retention
-       climax segments from multi-creator sources with unique video hashes (never identical re-uploads).
-  3. AI Curiosity-Gap Titles (Gemini AI): Zero duplicate or generic '#8 #Shorts' titles.
-  4. Transformative YPP-Safe Visuals: 24s loop pacing, dynamic crop/color grade, progress bar,
-     4.5s scroll-stop hook banner, final 4s Subscribe CTA, and +3.8% anti-Content-ID audio.
+daily_autonomous_engine.py (v3.0 — AI Voiceover Originals + Fresh Trending Engine)
+===================================================================================
+Upgraded for Millions of Views & 100% YPP Monetization Eligibility:
+  1. Optimal 3 Peak Slots/Day per channel (12:30 PM, 06:30 PM, 09:00 PM IST).
+  2. Slots 1 & 3 (2/day): Original AI-Voiceover GTA 6 Secrets/News/Facts Shorts
+     (Gemini 2.5 Flash script + Edge-TTS neural voice + karaoke captions + gameplay BG).
+  3. Slot 2 (1/day): Fresh Last-7-Days Trending GTA Clip (via yt-dlp search) with
+     unique climax transform fallback.
+  4. Slot-Lock Guard: Checks already-scheduled publishAt times so a slot is never double-booked.
   5. Instant Safety & Restriction Audit: Auto-deletes any flagged/restricted video immediately.
 """
 
@@ -19,8 +18,9 @@ import logging
 from pathlib import Path
 import random
 import ssl
+import subprocess
 import time
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 # Fix Python 3.14 / OpenSSL 3.x TLS bug on Windows
 try:
@@ -36,11 +36,14 @@ try:
 except Exception:
     pass
 
+from ai_shorts_generator import AIShortsGenerator
 from config import (
     BASE_DIR,
     DEFAULT_CLIP_DURATION,
     GEMINI_API_KEY,
     OUTPUT_DIR,
+    get_yt_dlp_cmd,
+    is_clip_processed,
     logger,
     record_clip_in_history,
 )
@@ -50,10 +53,9 @@ from uploader import YouTubeUploader
 
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] [AutoEngine-v2] %(message)s"
+    format="%(asctime)s [%(levelname)s] [AutoEngine-v3] %(message)s"
 )
 
-# Optimal 3 Peak Viral Slots/Day (IST)
 TARGET_SLOTS = [
     {"slot_name": "12:30 PM IST", "hour": 12, "minute": 30},
     {"slot_name": "06:30 PM IST", "hour": 18, "minute": 30},
@@ -108,6 +110,7 @@ class AutonomousShortsEngine:
         self.clip_duration = min(26.0, float(DEFAULT_CLIP_DURATION))
         self.scout = StreamScout(min_viewers=500)
         self.renderer = VideoRenderer()
+        self.ai_gen = AIShortsGenerator()
         self.channels = ["LEONIDA 6", "VicePulse"]
 
     def get_already_uploaded_titles(self, channel_name: str) -> set:
@@ -143,6 +146,18 @@ class AutonomousShortsEngine:
                 recent.append(pub_dt)
         return (len(recent), min(recent)) if recent else (0, None)
 
+    def _get_already_scheduled_times(self, channel_name: str) -> set:
+        u = YouTubeUploader(channel_name=channel_name)
+        svc = u._get_authenticated_service()
+        ch_res = svc.channels().list(part="contentDetails", mine=True).execute()
+        uploads_id = ch_res["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        res = svc.playlistItems().list(part="contentDetails", playlistId=uploads_id, maxResults=20).execute()
+        vid_ids = [item["contentDetails"]["videoId"] for item in res.get("items", [])]
+        if not vid_ids:
+            return set()
+        v_res = svc.videos().list(part="status", id=",".join(vid_ids)).execute()
+        return {v["status"]["publishAt"][:16] for v in v_res.get("items", []) if v.get("status", {}).get("publishAt")}
+
     def scan_and_clean_restrictions(self, channel_name: str) -> int:
         logger.info(f"[{channel_name}] Running Deep Restriction & Copyright Safety Scan...")
         u = YouTubeUploader(channel_name=channel_name)
@@ -174,7 +189,6 @@ class AutonomousShortsEngine:
         return deleted_count
 
     def _generate_curiosity_hook_and_title(self, creator: str, existing_titles_lower: set) -> Tuple[str, str]:
-        """Generates a unique, high-CTR curiosity-gap title and 4.5s top hook using Gemini AI (with fast fallback)."""
         if GEMINI_API_KEY:
             try:
                 from google import genai
@@ -185,7 +199,7 @@ class AutonomousShortsEngine:
                     f"Never use generic words like 'MOMENT #2' or 'CLIPS'. Make viewers curious to watch till the end. "
                     f'Return JSON only: {{"title": "...", "hook": "..."}}'
                 )
-                resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+                resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
                 txt = (resp.text or "").strip().replace("```json", "").replace("```", "").strip()
                 data = json.loads(txt)
                 t = data.get("title", "").strip()
@@ -213,14 +227,45 @@ class AutonomousShortsEngine:
             return "xQc", "@xQcOW", "https://www.youtube.com/@xQcOW"
         return "CarryisLive", "@CarryisLive", "https://www.youtube.com/@CarryisLive"
 
+    def _fetch_fresh_trending_video(self) -> Optional[Dict[str, Any]]:
+        """Finds a brand-new GTA video via yt-dlp search that hasn't been clipped yet."""
+        queries = [
+            "ytsearch6:GTA 5 RP funny moments",
+            "ytsearch6:GTA 6 trailer details breakdown",
+            "ytsearch6:CarryMinati Techno Gamerz GTA",
+        ]
+        cmd = get_yt_dlp_cmd() + [
+            "--dump-json", "--flat-playlist", "--no-warnings",
+            random.choice(queries),
+        ]
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+            for line in (res.stdout or "").splitlines():
+                if not line.strip():
+                    continue
+                item = json.loads(line)
+                vid_id = item.get("id")
+                dur = float(item.get("duration") or 0)
+                if vid_id and 40 <= dur <= 3600 and not is_clip_processed(vid_id, 15.0, 40.0):
+                    return {
+                        "video_id": vid_id,
+                        "url": f"https://www.youtube.com/watch?v={vid_id}",
+                        "title": item.get("title", "GTA Viral Moment"),
+                        "creator": item.get("uploader") or "GTA Gamer",
+                        "duration": dur,
+                    }
+        except Exception as e:
+            logger.debug(f"Fresh trending search fallback ({e})")
+        return None
+
     def schedule_daily_batch(self, dry_run: bool = False):
         ist_tz = timezone(timedelta(hours=5, minutes=30))
         target_str = self.target_date.strftime("%Y-%m-%d")
         print("\n" + "=" * 70)
-        print(f"🚀 AUTONOMOUS SHORTS ENGINE v2.0 — VIRAL REACH & MONETIZATION MODE")
+        print(f"🚀 AUTONOMOUS SHORTS ENGINE v3.0 — AI VOICEOVER + FRESH TRENDING MODE")
         print(f"   Target Schedule Date: {target_str} ({self.target_date.strftime('%A')})")
         print(f"   Target Channels:      {', '.join(self.channels)}")
-        print(f"   Daily Slots:          {len(TARGET_SLOTS)} peak slots/channel ({int(self.clip_duration)}s viral loops)")
+        print(f"   Daily Slots:          {len(TARGET_SLOTS)} peak slots/channel (2 AI Originals + 1 Fresh Clip)")
         print("=" * 70)
 
         for ch in self.channels:
@@ -231,83 +276,20 @@ class AutonomousShortsEngine:
         for ch in self.channels:
             print(f"\n👉 Processing Channel: {ch}")
             existing_titles_lower = self.get_already_uploaded_titles(ch)
+            already_scheduled = self._get_already_scheduled_times(ch)
             recent_count, _ = self.get_recent_upload_count_and_oldest(ch)
             print(f"   Recent uploads in last 24h: {recent_count}/8-10")
 
             u = YouTubeUploader(channel_name=ch)
             ch_handle = u.channel.get("handle")
 
-            # Gather source MP4s for this channel (excluding already-generated v2 outputs)
             prefix = f"short_{ch.replace(' ', '_')}_"
             sources = [
                 p for p in OUTPUT_DIR.glob(f"{prefix}*.mp4")
-                if "_v2_" not in p.name and p.stat().st_size > 1_000_000
+                if "_v2_" not in p.name and "_ai_" not in p.name and p.stat().st_size > 1_000_000
             ]
             if not sources:
-                sources = [p for p in OUTPUT_DIR.glob("short_*.mp4") if "_v2_" not in p.name and p.stat().st_size > 1_000_000]
-
-            if not sources:
-                logger.warning(f"No local source MP4s in output/ for {ch} (Cloud mode). Using direct YouTube slice render...")
-                cloud_vods = [
-                    ("CarryisLive", "@CarryisLive", "https://www.youtube.com/watch?v=irNhWMG560k", "irNhWMG560k", [0.005, 0.335, 0.20, 0.245]),
-                    ("GamerFleet", "@GamerFleet", "https://www.youtube.com/watch?v=h3qEwM6k074", "h3qEwM6k074", [0.72, 0.0, 0.28, 0.28]),
-                    ("IShowSpeed", "@IShowSpeed", "https://www.youtube.com/watch?v=kR8bhkVAgBY", "kR8bhkVAgBY", [0.70, 0.03, 0.28, 0.36]),
-                ]
-                scheduled_count = 0
-                for idx, slot_info in enumerate(TARGET_SLOTS):
-                    slot_name = slot_info["slot_name"]
-                    slot_dt_ist = datetime(
-                        year=self.target_date.year,
-                        month=self.target_date.month,
-                        day=self.target_date.day,
-                        hour=slot_info["hour"],
-                        minute=slot_info["minute"],
-                        tzinfo=ist_tz,
-                    )
-                    publish_at_utc = slot_dt_ist.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                    creator, handle, stream_url, vid_id, fbox = cloud_vods[idx % len(cloud_vods)]
-                    hook_text, title = self._generate_curiosity_hook_and_title(creator, existing_titles_lower)
-                    existing_titles_lower.add(title.lower())
-                    start_t = float(random.randint(300, 3000))
-                    if dry_run:
-                        print(f"   📅 [{slot_name}] [DRY-RUN Cloud] {creator} -> {title}")
-                        scheduled_count += 1
-                        continue
-                    rendered_v2 = self.renderer.render_short(
-                        video_url=stream_url,
-                        video_id=vid_id,
-                        start_time=start_t,
-                        duration=self.clip_duration,
-                        streamer_name=creator,
-                        streamer_handle=handle,
-                        facecam_box=fbox,
-                        hook_text=hook_text,
-                        word_timings=[],
-                        channel_name=ch,
-                        channel_handle=ch_handle,
-                    )
-                    if not rendered_v2 or not rendered_v2.exists():
-                        logger.warning(f"      ❌ Cloud render failed for {vid_id}. Skipping.")
-                        continue
-                    res = u.upload_short(
-                        video_path=rendered_v2,
-                        title=title,
-                        streamer_name=creator,
-                        streamer_handle=handle,
-                        stream_url=stream_url,
-                        description=f"{title}\n\nCredit: {handle}\nSubscribe for daily GTA viral clips! #GTA #Shorts #Gaming",
-                        tags=["GTA", "GTA 6", "Shorts", creator, "Gaming", "Viral", "Funny"],
-                        publish_at=publish_at_utc,
-                    )
-                    if res.success:
-                        print(f"      ✅ SUCCESS! Scheduled Video ID: {res.video_id} -> {res.short_url}")
-                        scheduled_count += 1
-                        self._verify_single_video(u, res.video_id)
-                    elif "uploadLimitExceeded" in str(res.error):
-                        logger.warning(f"      ⚠️ Hit YouTube daily upload limit for {ch}.")
-                        break
-                print(f"   🎉 Finished {ch} (Cloud): Scheduled {scheduled_count} v2.0 viral Shorts.")
-                continue
+                sources = [p for p in OUTPUT_DIR.glob("short_*.mp4") if "_v2_" not in p.name and "_ai_" not in p.name and p.stat().st_size > 1_000_000]
 
             random.seed(int(date_tag) + (11 if "Vice" in ch else 22))
             random.shuffle(sources)
@@ -328,74 +310,113 @@ class AutonomousShortsEngine:
                     logger.info(f"   ⏭️ Skipping past/imminent slot {slot_name} (already passed).")
                     continue
                 publish_at_utc = slot_dt_ist.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-                src_mp4 = sources[idx % len(sources)]
-                creator, handle, stream_url = self._detect_creator(src_mp4.name)
-                hook_text, title = self._generate_curiosity_hook_and_title(creator, existing_titles_lower)
-                existing_titles_lower.add(title.lower())
-
-                # Vary climax offset (12s, 18s, 21s) so every v2 Short is a brand-new 24s climax cut
-                start_offset = [14.0, 19.0, 10.0][idx % 3]
-                v2_out_name = f"short_{ch.replace(' ', '_')}_{creator}_v2_{date_tag}_s{idx+1}.mp4"
-
-                print(f"\n   📅 [{slot_name}] -> {publish_at_utc}")
-                print(f"      Source:  {src_mp4.name} (climax @ {start_offset:.0f}s, {int(self.clip_duration)}s)")
-                print(f"      Title:   {title}")
-                print(f"      Hook:    {hook_text}")
-
-                if dry_run:
-                    print("      [DRY-RUN] v2.0 Climax Transform & Schedule simulated.")
-                    scheduled_count += 1
+                if publish_at_utc[:16] in already_scheduled:
+                    logger.info(f"   ⏭️ Slot {slot_name} ({publish_at_utc}) already scheduled. Skipping.")
                     continue
 
-                rendered_v2 = self.renderer.transform_to_v2_short(
-                    source_mp4=src_mp4,
-                    output_filename=v2_out_name,
-                    hook_text=hook_text,
-                    clip_duration=self.clip_duration,
-                    start_offset=start_offset,
-                    channel_handle=ch_handle,
-                )
+                if idx in (0, 2):
+                    ai_out_name = f"short_{ch.replace(' ', '_')}_ai_{date_tag}_s{idx+1}.mp4"
+                    print(f"\n   📅 [{slot_name}] -> {publish_at_utc} [AI VOICEOVER ORIGINAL]")
+                    if dry_run:
+                        meta = self.ai_gen.generate_script_and_title(existing_titles_lower)
+                        existing_titles_lower.add(meta["title"].lower())
+                        print(f"      Title: {meta['title']}")
+                        print(f"      Hook:  {meta['hook']}")
+                        print("      [DRY-RUN] AI Voiceover + Karaoke Short simulated.")
+                        scheduled_count += 1
+                        continue
+                    rendered_video, meta = self.ai_gen.create_ai_short(
+                        output_filename=ai_out_name,
+                        existing_titles_lower=existing_titles_lower,
+                        channel_handle=ch_handle,
+                    )
+                    title = meta["title"]
+                    existing_titles_lower.add(title.lower())
+                    creator, handle, stream_url = "GTA 6 Insider", "@ViceNews", "https://www.youtube.com"
+                else:
+                    fresh = self._fetch_fresh_trending_video()
+                    if fresh and not dry_run:
+                        hook_text, title = self._generate_curiosity_hook_and_title(fresh["creator"], existing_titles_lower)
+                        existing_titles_lower.add(title.lower())
+                        start_offset = float(random.randint(15, max(20, int(fresh["duration"] - 35))))
+                        rendered_video = self.renderer.render_short(
+                            video_url=fresh["url"],
+                            video_id=fresh["video_id"],
+                            start_time=start_offset,
+                            duration=self.clip_duration,
+                            streamer_name=fresh["creator"],
+                            streamer_handle=f"@{fresh['creator'].replace(' ', '')}",
+                            facecam_box=[0.70, 0.03, 0.28, 0.36],
+                            hook_text=hook_text,
+                            word_timings=[],
+                            channel_name=ch,
+                            channel_handle=ch_handle,
+                        )
+                        creator, handle, stream_url = fresh["creator"], f"@{fresh['creator'].replace(' ', '')}", fresh["url"]
+                        ai_out_name = fresh["video_id"]
+                    else:
+                        if not sources:
+                            logger.warning(f"   ⚠️ No local source for Slot 2 on {ch}. Skipping.")
+                            continue
+                        src_mp4 = sources[idx % len(sources)]
+                        creator, handle, stream_url = self._detect_creator(src_mp4.name)
+                        hook_text, title = self._generate_curiosity_hook_and_title(creator, existing_titles_lower)
+                        existing_titles_lower.add(title.lower())
+                        start_offset = [14.0, 19.0, 10.0][idx % 3]
+                        ai_out_name = f"short_{ch.replace(' ', '_')}_{creator}_v2_{date_tag}_s{idx+1}.mp4"
+                        print(f"\n   📅 [{slot_name}] -> {publish_at_utc} [FRESH/CLIMAX CLIP]")
+                        print(f"      Title: {title}")
+                        if dry_run:
+                            print("      [DRY-RUN] Fresh/Climax Short simulated.")
+                            scheduled_count += 1
+                            continue
+                        rendered_video = self.renderer.transform_to_v2_short(
+                            source_mp4=src_mp4,
+                            output_filename=ai_out_name,
+                            hook_text=hook_text,
+                            clip_duration=self.clip_duration,
+                            start_offset=start_offset,
+                            channel_handle=ch_handle,
+                        )
 
-                if not rendered_v2 or not rendered_v2.exists():
-                    logger.warning(f"      ❌ v2.0 render failed for {src_mp4.name}. Skipping.")
+                if not rendered_video or not rendered_video.exists():
+                    logger.warning(f"      ❌ Render failed for {slot_name}. Skipping.")
                     continue
 
                 res = u.upload_short(
-                    video_path=rendered_v2,
+                    video_path=rendered_video,
                     title=title,
                     streamer_name=creator,
                     streamer_handle=handle,
                     stream_url=stream_url,
-                    description=f"{title}\n\nCredit: {handle}\nSubscribe for daily GTA viral clips! #GTA #Shorts #Gaming",
-                    tags=["GTA", "GTA 6", "Shorts", creator, "Gaming", "Viral", "Funny"],
+                    description=f"{title}\n\nCredit: {handle}\nSubscribe for daily GTA 6 secrets & viral clips! #GTA6 #Shorts #Gaming",
+                    tags=["GTA 6", "GTA VI", "Shorts", creator, "Gaming", "Viral", "Rockstar"],
                     publish_at=publish_at_utc,
                 )
 
                 if res.success:
-                    print(f"      ✅ SUCCESS! Scheduled Video ID: {res.video_id}")
-                    print(f"         URL: {res.short_url}")
+                    print(f"      ✅ SUCCESS! Scheduled Video ID: {res.video_id} -> {res.short_url}")
                     scheduled_count += 1
                     record_clip_in_history(
-                        video_id=v2_out_name,
+                        video_id=ai_out_name,
                         streamer_name=creator,
                         stream_title=title,
-                        clip_start=start_offset,
-                        clip_end=start_offset + self.clip_duration,
+                        clip_start=0.0,
+                        clip_end=self.clip_duration,
                         short_title=title,
                         short_id=f"{ch}:{res.video_id}",
                         viral_score=9,
                     )
                     self._verify_single_video(u, res.video_id)
+                elif "uploadLimitExceeded" in str(res.error):
+                    logger.warning(f"      ⚠️ Hit YouTube daily upload limit for {ch}.")
+                    break
                 else:
-                    if "uploadLimitExceeded" in str(res.error):
-                        logger.warning(f"      ⚠️ Hit YouTube daily upload limit for {ch}.")
-                        break
                     logger.error(f"      ❌ Upload failed: {res.error}")
 
                 time.sleep(2)
 
-            print(f"   🎉 Finished {ch}: Successfully scheduled {scheduled_count} v2.0 viral Shorts.")
+            print(f"   🎉 Finished {ch}: Successfully scheduled {scheduled_count} v3.0 viral Shorts.")
 
     def _verify_single_video(self, uploader: YouTubeUploader, video_id: str):
         try:
@@ -415,7 +436,7 @@ class AutonomousShortsEngine:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Autonomous GTA Shorts Engine v2.0")
+    parser = argparse.ArgumentParser(description="Autonomous GTA Shorts Engine v3.0")
     parser.add_argument("--date", type=str, default="tomorrow", help="Target date: 'tomorrow', 'today', or YYYY-MM-DD")
     parser.add_argument("--check-safety", action="store_true", help="Run deep safety scan and auto-delete any flagged videos")
     parser.add_argument("--dry-run", action="store_true", help="Simulate schedule without actual YouTube uploads")
