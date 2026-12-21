@@ -146,13 +146,21 @@ class AIShortsGenerator:
         except Exception:
             return 23.0
 
-    def _pick_gameplay_bg(self) -> Optional[Path]:
+    def _pick_gameplay_bg(self) -> Tuple[Optional[Path], bool]:
+        """Returns (bg_path, is_splitscreen). Falls back to cloud slice if output/ is empty."""
         candidates = [p for p in OUTPUT_DIR.glob("short_*.mp4") if "_v2_" not in p.name and "_ai_" not in p.name and p.stat().st_size > 1_000_000]
         if candidates:
-            return random.choice(candidates)
-        # Fallback to any mp4 in output
+            return random.choice(candidates), True
         any_mp4 = [p for p in OUTPUT_DIR.glob("*.mp4") if p.stat().st_size > 1_000_000]
-        return random.choice(any_mp4) if any_mp4 else None
+        if any_mp4:
+            return random.choice(any_mp4), True
+        # Cloud fallback: download a 30s 16:9 gameplay slice via yt-dlp + cookies.txt
+        cloud_slice = self.renderer.download_video_slice(
+            "https://www.youtube.com/watch?v=QdBZY2fkU-0", "QdBZY2fkU-0", 12.0, 30.0
+        )
+        if cloud_slice and cloud_slice.exists():
+            return cloud_slice, False
+        return None, False
 
     def create_ai_short(
         self,
@@ -172,7 +180,7 @@ class AIShortsGenerator:
             return None, meta
 
         dur = self._get_audio_duration(voice_mp3) + 0.6
-        bg_mp4 = self._pick_gameplay_bg()
+        bg_mp4, is_splitscreen = self._pick_gameplay_bg()
         if not bg_mp4:
             logger.error("No gameplay background video found for AI Short.")
             voice_mp3.unlink(missing_ok=True)
@@ -189,10 +197,13 @@ class AIShortsGenerator:
         )
         ass_escaped = ass_file.as_posix().replace(":", r"\:")
 
-        # Crop gameplay-only lower area from split-screen MP4 (y=680..1920) & zoom to 1080x1920
+        if is_splitscreen:
+            crop_expr = "crop=1080:1240:0:680,crop=iw*0.86:ih*0.86:(iw-ow)/2:(ih-oh)/2,"
+        else:
+            crop_expr = "crop=ih*(1080/1920):ih:(iw-ow)/2:0,"
+
         vf = (
-            f"crop=1080:1240:0:680,"
-            f"crop=iw*0.86:ih*0.86:(iw-ow)/2:(ih-oh)/2,"
+            f"{crop_expr}"
             f"scale=1080:1920,eq=contrast=1.08:brightness=0.015:saturation=1.18,"
             f"drawbox=y=ih-8:x=0:w='iw*(t/{dur:.2f})':h=8:color=0x00E5FF@0.95:t=fill,"
             f"ass='{ass_escaped}'"
