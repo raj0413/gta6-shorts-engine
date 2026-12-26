@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-24T19:14:52.713507+00:00",
+  "last_updated": "2026-12-26T09:02:16.911594+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1335,6 +1335,102 @@
           "created_at": "2026-12-24T19:14:52.713507+00:00"
         }
       ]
+    },
+    "short_LEONIDA_6_ai_20261227_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "The Truth About Lucia & Jason 🤫 #Shorts",
+      "first_scouted": "2026-12-26T08:58:59.976338+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "The Truth About Lucia & Jason 🤫 #Shorts",
+          "short_id": "LEONIDA 6:njPpMz8tMww",
+          "viral_score": 9,
+          "created_at": "2026-12-26T08:58:59.976338+00:00"
+        }
+      ]
+    },
+    "w2qeAZY_T5k": {
+      "streamer": "TGG",
+      "title": "TGG Shouldn't Have Survived This... 🤯 #Shorts",
+      "first_scouted": "2026-12-26T08:59:57.819032+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "TGG Shouldn't Have Survived This... 🤯 #Shorts",
+          "short_id": "LEONIDA 6:kcsRwcVzeiU",
+          "viral_score": 9,
+          "created_at": "2026-12-26T08:59:57.819032+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261227_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Brings Back THIS Easter Egg! 🌴🤫 #Shorts",
+      "first_scouted": "2026-12-26T09:00:11.572786+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6 Brings Back THIS Easter Egg! 🌴🤫 #Shorts",
+          "short_id": "LEONIDA 6:7_TJPRavTME",
+          "viral_score": 9,
+          "created_at": "2026-12-26T09:00:11.572786+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261227_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱 #Shorts",
+      "first_scouted": "2026-12-26T09:00:29.778156+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱 #Shorts",
+          "short_id": "VicePulse:wEQ_Otg1w_I",
+          "viral_score": 9,
+          "created_at": "2026-12-26T09:00:29.778156+00:00"
+        }
+      ]
+    },
+    "fp1Ywp3MmUU": {
+      "streamer": "CarryisLive",
+      "title": "CarryisLive broke the game completely... 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-26T09:01:56.206921+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive broke the game completely... 🤯🔥 #Shorts",
+          "short_id": "VicePulse:xWuzKcnV6Q8",
+          "viral_score": 9,
+          "created_at": "2026-12-26T09:01:56.206921+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261227_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Brings Back This Legendary Easter Egg! 🌴🤫 #Shorts",
+      "first_scouted": "2026-12-26T09:02:16.911594+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6 Brings Back This Legendary Easter Egg! 🌴🤫 #Shorts",
+          "short_id": "VicePulse:2353GNmSx_k",
+          "viral_score": 9,
+          "created_at": "2026-12-26T09:02:16.911594+00:00"
+        }
+      ]
     }
   },
   "clips_published": [
@@ -2264,6 +2360,54 @@
       "streamer": "GTA 6 Insider",
       "title": "GTA 6's Crazy New Police AI! 🤯 #Shorts",
       "published_at": "2026-12-24T19:14:52.713507+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261227_s1.mp4",
+      "short_id": "LEONIDA 6:njPpMz8tMww",
+      "streamer": "GTA 6 Insider",
+      "title": "The Truth About Lucia & Jason 🤫 #Shorts",
+      "published_at": "2026-12-26T08:58:59.976338+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "w2qeAZY_T5k",
+      "short_id": "LEONIDA 6:kcsRwcVzeiU",
+      "streamer": "TGG",
+      "title": "TGG Shouldn't Have Survived This... 🤯 #Shorts",
+      "published_at": "2026-12-26T08:59:57.819032+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261227_s3.mp4",
+      "short_id": "LEONIDA 6:7_TJPRavTME",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Brings Back THIS Easter Egg! 🌴🤫 #Shorts",
+      "published_at": "2026-12-26T09:00:11.572786+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261227_s1.mp4",
+      "short_id": "VicePulse:wEQ_Otg1w_I",
+      "streamer": "GTA 6 Insider",
+      "title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱 #Shorts",
+      "published_at": "2026-12-26T09:00:29.778156+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "fp1Ywp3MmUU",
+      "short_id": "VicePulse:xWuzKcnV6Q8",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive broke the game completely... 🤯🔥 #Shorts",
+      "published_at": "2026-12-26T09:01:56.206921+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261227_s3.mp4",
+      "short_id": "VicePulse:2353GNmSx_k",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Brings Back This Legendary Easter Egg! 🌴🤫 #Shorts",
+      "published_at": "2026-12-26T09:02:16.911594+00:00",
       "viral_score": 9
     }
   ]
