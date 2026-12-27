@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-27T09:23:27.892187+00:00",
+  "last_updated": "2026-12-27T13:49:38.656535+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1497,6 +1497,22 @@
           "created_at": "2026-12-27T09:22:41.619710+00:00"
         }
       ]
+    },
+    "short_VicePulse_ai_20261228_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️ #Shorts",
+      "first_scouted": "2026-12-27T13:49:38.656535+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️ #Shorts",
+          "short_id": "VicePulse:DFq_tHaOeQc",
+          "viral_score": 9,
+          "created_at": "2026-12-27T13:49:38.656535+00:00"
+        }
+      ]
     }
   },
   "clips_published": [
@@ -2514,6 +2530,14 @@
       "streamer": "TGG",
       "title": "TGG just broke the unpayable odds 🤯 #Shorts",
       "published_at": "2026-12-27T09:23:27.892187+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261228_s3.mp4",
+      "short_id": "VicePulse:DFq_tHaOeQc",
+      "streamer": "GTA 6 Insider",
+      "title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️ #Shorts",
+      "published_at": "2026-12-27T13:49:38.656535+00:00",
       "viral_score": 9
     }
   ]
