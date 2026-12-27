@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-26T09:02:16.911594+00:00",
+  "last_updated": "2026-12-27T09:23:27.892187+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1205,6 +1205,15 @@
           "short_id": "VicePulse:2CtfToZLoo8",
           "viral_score": 9,
           "created_at": "2026-12-24T19:14:38.377558+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "TGG just broke the unpayable odds 🤯 #Shorts",
+          "short_id": "VicePulse:mT4TRsni1DM",
+          "viral_score": 9,
+          "created_at": "2026-12-27T09:23:27.892187+00:00"
         }
       ]
     },
@@ -1237,6 +1246,15 @@
           "short_id": "VicePulse:Dsl3dR5gKiA",
           "viral_score": 9,
           "created_at": "2026-12-24T09:17:34.107346+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "CarryMinati's $5M Car Exploded Instantly?! 😱! #Shorts",
+          "short_id": "LEONIDA 6:78ykJ6eVkbQ",
+          "viral_score": 9,
+          "created_at": "2026-12-27T09:21:55.336690+00:00"
         }
       ]
     },
@@ -1429,6 +1447,54 @@
           "short_id": "VicePulse:2353GNmSx_k",
           "viral_score": 9,
           "created_at": "2026-12-26T09:02:16.911594+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261228_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Cops Will Terrify You 🚓😱 #Shorts",
+      "first_scouted": "2026-12-27T09:20:42.480734+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6's Cops Will Terrify You 🚓😱 #Shorts",
+          "short_id": "LEONIDA 6:PAo_OqwrXfw",
+          "viral_score": 9,
+          "created_at": "2026-12-27T09:20:42.480734+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261228_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6’s Secret Ocean Physics! 🌊🤫 #Shorts",
+      "first_scouted": "2026-12-27T09:22:15.883200+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6’s Secret Ocean Physics! 🌊🤫 #Shorts",
+          "short_id": "LEONIDA 6:E21dOD7Bfjs",
+          "viral_score": 9,
+          "created_at": "2026-12-27T09:22:15.883200+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261228_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "Why GTA 6 NPCs Will Remember Your Face Forever! 🧠 #Shorts",
+      "first_scouted": "2026-12-27T09:22:41.619710+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Why GTA 6 NPCs Will Remember Your Face Forever! 🧠 #Shorts",
+          "short_id": "VicePulse:msqGNxhslmk",
+          "viral_score": 9,
+          "created_at": "2026-12-27T09:22:41.619710+00:00"
         }
       ]
     }
@@ -2408,6 +2474,46 @@
       "streamer": "GTA 6 Insider",
       "title": "GTA 6 Brings Back This Legendary Easter Egg! 🌴🤫 #Shorts",
       "published_at": "2026-12-26T09:02:16.911594+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261228_s1.mp4",
+      "short_id": "LEONIDA 6:PAo_OqwrXfw",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Cops Will Terrify You 🚓😱 #Shorts",
+      "published_at": "2026-12-27T09:20:42.480734+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "Bezq_ddPZzs",
+      "short_id": "LEONIDA 6:78ykJ6eVkbQ",
+      "streamer": "Cheeto Head",
+      "title": "CarryMinati's $5M Car Exploded Instantly?! 😱! #Shorts",
+      "published_at": "2026-12-27T09:21:55.336690+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261228_s3.mp4",
+      "short_id": "LEONIDA 6:E21dOD7Bfjs",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6’s Secret Ocean Physics! 🌊🤫 #Shorts",
+      "published_at": "2026-12-27T09:22:15.883200+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261228_s1.mp4",
+      "short_id": "VicePulse:msqGNxhslmk",
+      "streamer": "GTA 6 Insider",
+      "title": "Why GTA 6 NPCs Will Remember Your Face Forever! 🧠 #Shorts",
+      "published_at": "2026-12-27T09:22:41.619710+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "FV93IVwJP_4",
+      "short_id": "VicePulse:mT4TRsni1DM",
+      "streamer": "TGG",
+      "title": "TGG just broke the unpayable odds 🤯 #Shorts",
+      "published_at": "2026-12-27T09:23:27.892187+00:00",
       "viral_score": 9
     }
   ]
