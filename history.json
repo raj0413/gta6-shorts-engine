@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-28T10:17:50.175816+00:00",
+  "last_updated": "2026-12-28T22:59:41.968312+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1223,6 +1223,15 @@
           "short_id": "LEONIDA 6:Wm5tRzBD-jI",
           "viral_score": 9,
           "created_at": "2026-12-28T10:15:31.776582+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "TGG Broke the Unbreakable Law? 🤯 #Shorts",
+          "short_id": "LEONIDA 6:s8yQGHxDGuU",
+          "viral_score": 9,
+          "created_at": "2026-12-28T22:57:35.649037+00:00"
         }
       ]
     },
@@ -1449,6 +1458,15 @@
           "short_id": "VicePulse:xWuzKcnV6Q8",
           "viral_score": 9,
           "created_at": "2026-12-26T09:01:56.206921+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive broke the game completely... 🤯🎮 #Shorts",
+          "short_id": "VicePulse:yhRj2I8k_-w",
+          "viral_score": 9,
+          "created_at": "2026-12-28T22:59:31.120803+00:00"
         }
       ]
     },
@@ -1593,6 +1611,70 @@
           "short_id": "VicePulse:PLg15izwkOU",
           "viral_score": 9,
           "created_at": "2026-12-28T10:17:50.175816+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261230_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Map Secret Destroys GTA 5! 🤯 #Shorts",
+      "first_scouted": "2026-12-28T22:56:46.340069+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6 Map Secret Destroys GTA 5! 🤯 #Shorts",
+          "short_id": "LEONIDA 6:U7nHFC1AbDo",
+          "viral_score": 9,
+          "created_at": "2026-12-28T22:56:46.340069+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261230_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "Why GTA 6 NPCs Will Remember Your Face Forever! 🧠! #Shorts",
+      "first_scouted": "2026-12-28T22:57:47.247104+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Why GTA 6 NPCs Will Remember Your Face Forever! 🧠! #Shorts",
+          "short_id": "LEONIDA 6:4Wrshv-B_g8",
+          "viral_score": 9,
+          "created_at": "2026-12-28T22:57:47.247104+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261230_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "The Craziest GTA 6 Map Feature Nobody Talks About! 🌊 #Shorts",
+      "first_scouted": "2026-12-28T22:58:07.432689+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "The Craziest GTA 6 Map Feature Nobody Talks About! 🌊 #Shorts",
+          "short_id": "VicePulse:iMjFx31v3fg",
+          "viral_score": 9,
+          "created_at": "2026-12-28T22:58:07.432689+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261230_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "The Truth About Lucia & Jason's Heists 🤫🎮 #Shorts",
+      "first_scouted": "2026-12-28T22:59:41.968312+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "The Truth About Lucia & Jason's Heists 🤫🎮 #Shorts",
+          "short_id": "VicePulse:cJxQnrg8hv0",
+          "viral_score": 9,
+          "created_at": "2026-12-28T22:59:41.968312+00:00"
         }
       ]
     }
@@ -2668,6 +2750,54 @@
       "streamer": "GTA 6 Insider",
       "title": "3 Things You Should NEVER Do Day 1 In GTA 6! ⚠️ #Shorts",
       "published_at": "2026-12-28T10:17:50.175816+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261230_s1.mp4",
+      "short_id": "LEONIDA 6:U7nHFC1AbDo",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Map Secret Destroys GTA 5! 🤯 #Shorts",
+      "published_at": "2026-12-28T22:56:46.340069+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "FV93IVwJP_4",
+      "short_id": "LEONIDA 6:s8yQGHxDGuU",
+      "streamer": "TGG",
+      "title": "TGG Broke the Unbreakable Law? 🤯 #Shorts",
+      "published_at": "2026-12-28T22:57:35.649037+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261230_s3.mp4",
+      "short_id": "LEONIDA 6:4Wrshv-B_g8",
+      "streamer": "GTA 6 Insider",
+      "title": "Why GTA 6 NPCs Will Remember Your Face Forever! 🧠! #Shorts",
+      "published_at": "2026-12-28T22:57:47.247104+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261230_s1.mp4",
+      "short_id": "VicePulse:iMjFx31v3fg",
+      "streamer": "GTA 6 Insider",
+      "title": "The Craziest GTA 6 Map Feature Nobody Talks About! 🌊 #Shorts",
+      "published_at": "2026-12-28T22:58:07.432689+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "fp1Ywp3MmUU",
+      "short_id": "VicePulse:yhRj2I8k_-w",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive broke the game completely... 🤯🎮 #Shorts",
+      "published_at": "2026-12-28T22:59:31.120803+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261230_s3.mp4",
+      "short_id": "VicePulse:cJxQnrg8hv0",
+      "streamer": "GTA 6 Insider",
+      "title": "The Truth About Lucia & Jason's Heists 🤫🎮 #Shorts",
+      "published_at": "2026-12-28T22:59:41.968312+00:00",
       "viral_score": 9
     }
   ]
