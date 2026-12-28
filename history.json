@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-27T13:49:38.656535+00:00",
+  "last_updated": "2026-12-28T10:17:50.175816+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1214,6 +1214,15 @@
           "short_id": "VicePulse:mT4TRsni1DM",
           "viral_score": 9,
           "created_at": "2026-12-27T09:23:27.892187+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Why Did Police Arrest CarryMinati Immediately?! 🚨! #Shorts",
+          "short_id": "LEONIDA 6:Wm5tRzBD-jI",
+          "viral_score": 9,
+          "created_at": "2026-12-28T10:15:31.776582+00:00"
         }
       ]
     },
@@ -1255,6 +1264,15 @@
           "short_id": "LEONIDA 6:78ykJ6eVkbQ",
           "viral_score": 9,
           "created_at": "2026-12-27T09:21:55.336690+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Cheeto Head's Impossible Escape 🧀🤯 #Shorts",
+          "short_id": "VicePulse:_V29tLSXtz8",
+          "viral_score": 9,
+          "created_at": "2026-12-28T10:17:21.071768+00:00"
         }
       ]
     },
@@ -1511,6 +1529,70 @@
           "short_id": "VicePulse:DFq_tHaOeQc",
           "viral_score": 9,
           "created_at": "2026-12-27T13:49:38.656535+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261229_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️ #Shorts",
+      "first_scouted": "2026-12-28T10:14:42.603068+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️ #Shorts",
+          "short_id": "LEONIDA 6:Isj7R-qXGOo",
+          "viral_score": 9,
+          "created_at": "2026-12-28T10:14:42.603068+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261229_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱! #Shorts",
+      "first_scouted": "2026-12-28T10:15:56.863893+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱! #Shorts",
+          "short_id": "LEONIDA 6:eWIwnRID-TY",
+          "viral_score": 9,
+          "created_at": "2026-12-28T10:15:56.863893+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261229_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Crazy Ocean Secret 🌊🤯 #Shorts",
+      "first_scouted": "2026-12-28T10:16:11.693509+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6's Crazy Ocean Secret 🌊🤯 #Shorts",
+          "short_id": "VicePulse:YN4USCNJGUo",
+          "viral_score": 9,
+          "created_at": "2026-12-28T10:16:11.693509+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261229_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "3 Things You Should NEVER Do Day 1 In GTA 6! ⚠️ #Shorts",
+      "first_scouted": "2026-12-28T10:17:50.175816+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "3 Things You Should NEVER Do Day 1 In GTA 6! ⚠️ #Shorts",
+          "short_id": "VicePulse:PLg15izwkOU",
+          "viral_score": 9,
+          "created_at": "2026-12-28T10:17:50.175816+00:00"
         }
       ]
     }
@@ -2538,6 +2620,54 @@
       "streamer": "GTA 6 Insider",
       "title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️ #Shorts",
       "published_at": "2026-12-27T13:49:38.656535+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261229_s1.mp4",
+      "short_id": "LEONIDA 6:Isj7R-qXGOo",
+      "streamer": "GTA 6 Insider",
+      "title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️ #Shorts",
+      "published_at": "2026-12-28T10:14:42.603068+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "FV93IVwJP_4",
+      "short_id": "LEONIDA 6:Wm5tRzBD-jI",
+      "streamer": "TGG",
+      "title": "Why Did Police Arrest CarryMinati Immediately?! 🚨! #Shorts",
+      "published_at": "2026-12-28T10:15:31.776582+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261229_s3.mp4",
+      "short_id": "LEONIDA 6:eWIwnRID-TY",
+      "streamer": "GTA 6 Insider",
+      "title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱! #Shorts",
+      "published_at": "2026-12-28T10:15:56.863893+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261229_s1.mp4",
+      "short_id": "VicePulse:YN4USCNJGUo",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Crazy Ocean Secret 🌊🤯 #Shorts",
+      "published_at": "2026-12-28T10:16:11.693509+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "Bezq_ddPZzs",
+      "short_id": "VicePulse:_V29tLSXtz8",
+      "streamer": "Cheeto Head",
+      "title": "Cheeto Head's Impossible Escape 🧀🤯 #Shorts",
+      "published_at": "2026-12-28T10:17:21.071768+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261229_s3.mp4",
+      "short_id": "VicePulse:PLg15izwkOU",
+      "streamer": "GTA 6 Insider",
+      "title": "3 Things You Should NEVER Do Day 1 In GTA 6! ⚠️ #Shorts",
+      "published_at": "2026-12-28T10:17:50.175816+00:00",
       "viral_score": 9
     }
   ]
