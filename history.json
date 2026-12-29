@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-28T22:59:41.968312+00:00",
+  "last_updated": "2026-12-29T20:28:37.489328+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1282,6 +1282,15 @@
           "short_id": "VicePulse:_V29tLSXtz8",
           "viral_score": 9,
           "created_at": "2026-12-28T10:17:21.071768+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Cheeto Head's 1-in-a-million escape... 🤯🍊 #Shorts",
+          "short_id": "VicePulse:8vVEPrz1F90",
+          "viral_score": 9,
+          "created_at": "2026-12-29T20:28:01.173326+00:00"
         }
       ]
     },
@@ -1675,6 +1684,86 @@
           "short_id": "VicePulse:cJxQnrg8hv0",
           "viral_score": 9,
           "created_at": "2026-12-28T22:59:41.968312+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261231_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Crazy Secret Ocean Physics! 🌊🤫 #Shorts",
+      "first_scouted": "2026-12-29T20:24:34.601201+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6's Crazy Secret Ocean Physics! 🌊🤫 #Shorts",
+          "short_id": "LEONIDA 6:8LFCbEo-Ng0",
+          "viral_score": 9,
+          "created_at": "2026-12-29T20:24:34.601201+00:00"
+        }
+      ]
+    },
+    "VIJi6D6umvs": {
+      "streamer": "Digital Car Addict",
+      "title": "Digital Car Addict Broke The Game 🤯 #Shorts",
+      "first_scouted": "2026-12-29T20:25:52.855595+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Digital Car Addict Broke The Game 🤯 #Shorts",
+          "short_id": "LEONIDA 6:BE5cxkKJYdE",
+          "viral_score": 9,
+          "created_at": "2026-12-29T20:25:52.855595+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20261231_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Map vs GTA 5 🤯 #Shorts",
+      "first_scouted": "2026-12-29T20:26:25.374809+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6 Map vs GTA 5 🤯 #Shorts",
+          "short_id": "LEONIDA 6:n1pj2y3ylnk",
+          "viral_score": 9,
+          "created_at": "2026-12-29T20:26:25.374809+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261231_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "The Craziest GTA 6 Map Feature Nobody Talks About! 🌊! #Shorts",
+      "first_scouted": "2026-12-29T20:26:47.360059+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "The Craziest GTA 6 Map Feature Nobody Talks About! 🌊! #Shorts",
+          "short_id": "VicePulse:B5lFof2uxSk",
+          "viral_score": 9,
+          "created_at": "2026-12-29T20:26:47.360059+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20261231_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️! #Shorts",
+      "first_scouted": "2026-12-29T20:28:37.489328+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️! #Shorts",
+          "short_id": "VicePulse:8_kaa_znqNM",
+          "viral_score": 9,
+          "created_at": "2026-12-29T20:28:37.489328+00:00"
         }
       ]
     }
@@ -2798,6 +2887,54 @@
       "streamer": "GTA 6 Insider",
       "title": "The Truth About Lucia & Jason's Heists 🤫🎮 #Shorts",
       "published_at": "2026-12-28T22:59:41.968312+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261231_s1.mp4",
+      "short_id": "LEONIDA 6:8LFCbEo-Ng0",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Crazy Secret Ocean Physics! 🌊🤫 #Shorts",
+      "published_at": "2026-12-29T20:24:34.601201+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "VIJi6D6umvs",
+      "short_id": "LEONIDA 6:BE5cxkKJYdE",
+      "streamer": "Digital Car Addict",
+      "title": "Digital Car Addict Broke The Game 🤯 #Shorts",
+      "published_at": "2026-12-29T20:25:52.855595+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20261231_s3.mp4",
+      "short_id": "LEONIDA 6:n1pj2y3ylnk",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Map vs GTA 5 🤯 #Shorts",
+      "published_at": "2026-12-29T20:26:25.374809+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261231_s1.mp4",
+      "short_id": "VicePulse:B5lFof2uxSk",
+      "streamer": "GTA 6 Insider",
+      "title": "The Craziest GTA 6 Map Feature Nobody Talks About! 🌊! #Shorts",
+      "published_at": "2026-12-29T20:26:47.360059+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "Bezq_ddPZzs",
+      "short_id": "VicePulse:8vVEPrz1F90",
+      "streamer": "Cheeto Head",
+      "title": "Cheeto Head's 1-in-a-million escape... 🤯🍊 #Shorts",
+      "published_at": "2026-12-29T20:28:01.173326+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20261231_s3.mp4",
+      "short_id": "VicePulse:8_kaa_znqNM",
+      "streamer": "GTA 6 Insider",
+      "title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️! #Shorts",
+      "published_at": "2026-12-29T20:28:37.489328+00:00",
       "viral_score": 9
     }
   ]
