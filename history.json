@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-31T09:52:31.408369+00:00",
+  "last_updated": "2026-12-31T20:13:23.421429+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1725,6 +1725,15 @@
           "short_id": "LEONIDA 6:BE5cxkKJYdE",
           "viral_score": 9,
           "created_at": "2026-12-29T20:25:52.855595+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Digital Car Addict Broke GTA Online 🤯🚗 #Shorts",
+          "short_id": "VicePulse:THDz9Pbnylk",
+          "viral_score": 9,
+          "created_at": "2026-12-31T20:13:05.108725+00:00"
         }
       ]
     },
@@ -1853,6 +1862,86 @@
           "short_id": "VicePulse:f7DeLvoqMoA",
           "viral_score": 9,
           "created_at": "2026-12-31T09:52:31.408369+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20270102_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Secret Heist Mechanic! 🤯 #Shorts",
+      "first_scouted": "2026-12-31T20:10:01.745334+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6's Secret Heist Mechanic! 🤯 #Shorts",
+          "short_id": "LEONIDA 6:2jqDTFmAjhw",
+          "viral_score": 9,
+          "created_at": "2026-12-31T20:10:01.745334+00:00"
+        }
+      ]
+    },
+    "4_oi9AjvWDA": {
+      "streamer": "Spaceboy Shorts",
+      "title": "Spaceboy Pulled Off The Impossible 🤯 #Shorts",
+      "first_scouted": "2026-12-31T20:11:13.497729+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Spaceboy Pulled Off The Impossible 🤯 #Shorts",
+          "short_id": "LEONIDA 6:FN7yMIEXSu4",
+          "viral_score": 9,
+          "created_at": "2026-12-31T20:11:13.497729+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20270102_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Map Secret Changes Everything! 🤯 #Shorts",
+      "first_scouted": "2026-12-31T20:11:47.700359+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6 Map Secret Changes Everything! 🤯 #Shorts",
+          "short_id": "LEONIDA 6:lZBVACHtwsY",
+          "viral_score": 9,
+          "created_at": "2026-12-31T20:11:47.700359+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20270102_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6’s Crazy New Police AI 🤯 #Shorts",
+      "first_scouted": "2026-12-31T20:12:10.609139+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6’s Crazy New Police AI 🤯 #Shorts",
+          "short_id": "VicePulse:vjsLE_2nzxc",
+          "viral_score": 9,
+          "created_at": "2026-12-31T20:12:10.609139+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20270102_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱! #Shorts",
+      "first_scouted": "2026-12-31T20:13:23.421429+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱! #Shorts",
+          "short_id": "VicePulse:bmMWTN7TOFM",
+          "viral_score": 9,
+          "created_at": "2026-12-31T20:13:23.421429+00:00"
         }
       ]
     }
@@ -3072,6 +3161,54 @@
       "streamer": "GTA 6 Insider",
       "title": "The Vice City Secret Returning in GTA 6 🌴🤫 #Shorts",
       "published_at": "2026-12-31T09:52:31.408369+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20270102_s1.mp4",
+      "short_id": "LEONIDA 6:2jqDTFmAjhw",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Secret Heist Mechanic! 🤯 #Shorts",
+      "published_at": "2026-12-31T20:10:01.745334+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "4_oi9AjvWDA",
+      "short_id": "LEONIDA 6:FN7yMIEXSu4",
+      "streamer": "Spaceboy Shorts",
+      "title": "Spaceboy Pulled Off The Impossible 🤯 #Shorts",
+      "published_at": "2026-12-31T20:11:13.497729+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20270102_s3.mp4",
+      "short_id": "LEONIDA 6:lZBVACHtwsY",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6 Map Secret Changes Everything! 🤯 #Shorts",
+      "published_at": "2026-12-31T20:11:47.700359+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20270102_s1.mp4",
+      "short_id": "VicePulse:vjsLE_2nzxc",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6’s Crazy New Police AI 🤯 #Shorts",
+      "published_at": "2026-12-31T20:12:10.609139+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "VIJi6D6umvs",
+      "short_id": "VicePulse:THDz9Pbnylk",
+      "streamer": "Digital Car Addict",
+      "title": "Digital Car Addict Broke GTA Online 🤯🚗 #Shorts",
+      "published_at": "2026-12-31T20:13:05.108725+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20270102_s3.mp4",
+      "short_id": "VicePulse:bmMWTN7TOFM",
+      "streamer": "GTA 6 Insider",
+      "title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱! #Shorts",
+      "published_at": "2026-12-31T20:13:23.421429+00:00",
       "viral_score": 9
     }
   ]
