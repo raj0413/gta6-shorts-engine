@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-29T20:28:37.489328+00:00",
+  "last_updated": "2026-12-31T09:52:31.408369+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1291,6 +1291,15 @@
           "short_id": "VicePulse:8vVEPrz1F90",
           "viral_score": 9,
           "created_at": "2026-12-29T20:28:01.173326+00:00"
+        },
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "Cheeto Head's 1-in-a-million escape! 🤯🔥 #Shorts",
+          "short_id": "VicePulse:oqoxun91_Q4",
+          "viral_score": 9,
+          "created_at": "2026-12-31T09:52:11.292740+00:00"
         }
       ]
     },
@@ -1764,6 +1773,86 @@
           "short_id": "VicePulse:8_kaa_znqNM",
           "viral_score": 9,
           "created_at": "2026-12-29T20:28:37.489328+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20270101_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Craziest Hidden Detail! 🤯 #Shorts",
+      "first_scouted": "2026-12-31T09:48:40.217364+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6's Craziest Hidden Detail! 🤯 #Shorts",
+          "short_id": "LEONIDA 6:dE0GjKVApws",
+          "viral_score": 9,
+          "created_at": "2026-12-31T09:48:40.217364+00:00"
+        }
+      ]
+    },
+    "q-gqTt9wwzw": {
+      "streamer": "CarryisLive",
+      "title": "CarryisLive broke the game?! 🤯🔥 #Shorts",
+      "first_scouted": "2026-12-31T09:49:56.428010+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "CarryisLive broke the game?! 🤯🔥 #Shorts",
+          "short_id": "LEONIDA 6:aWw0zg05234",
+          "viral_score": 9,
+          "created_at": "2026-12-31T09:49:56.428010+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_ai_20270101_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Crazy Ocean Secret! 🌊🤫 #Shorts",
+      "first_scouted": "2026-12-31T09:50:34.671685+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6's Crazy Ocean Secret! 🌊🤫 #Shorts",
+          "short_id": "LEONIDA 6:szZUyKhWmQc",
+          "viral_score": 9,
+          "created_at": "2026-12-31T09:50:34.671685+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20270101_s1.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6’s Crazy New Police AI 🚨 #Shorts",
+      "first_scouted": "2026-12-31T09:51:02.315626+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6’s Crazy New Police AI 🚨 #Shorts",
+          "short_id": "VicePulse:2cl4Vt9kxg8",
+          "viral_score": 9,
+          "created_at": "2026-12-31T09:51:02.315626+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_ai_20270101_s3.mp4": {
+      "streamer": "GTA 6 Insider",
+      "title": "The Vice City Secret Returning in GTA 6 🌴🤫 #Shorts",
+      "first_scouted": "2026-12-31T09:52:31.408369+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "The Vice City Secret Returning in GTA 6 🌴🤫 #Shorts",
+          "short_id": "VicePulse:f7DeLvoqMoA",
+          "viral_score": 9,
+          "created_at": "2026-12-31T09:52:31.408369+00:00"
         }
       ]
     }
@@ -2935,6 +3024,54 @@
       "streamer": "GTA 6 Insider",
       "title": "Is Tommy Vercetti's Mansion Still In GTA 6?! 🏛️! #Shorts",
       "published_at": "2026-12-29T20:28:37.489328+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20270101_s1.mp4",
+      "short_id": "LEONIDA 6:dE0GjKVApws",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Craziest Hidden Detail! 🤯 #Shorts",
+      "published_at": "2026-12-31T09:48:40.217364+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "q-gqTt9wwzw",
+      "short_id": "LEONIDA 6:aWw0zg05234",
+      "streamer": "CarryisLive",
+      "title": "CarryisLive broke the game?! 🤯🔥 #Shorts",
+      "published_at": "2026-12-31T09:49:56.428010+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_ai_20270101_s3.mp4",
+      "short_id": "LEONIDA 6:szZUyKhWmQc",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6's Crazy Ocean Secret! 🌊🤫 #Shorts",
+      "published_at": "2026-12-31T09:50:34.671685+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20270101_s1.mp4",
+      "short_id": "VicePulse:2cl4Vt9kxg8",
+      "streamer": "GTA 6 Insider",
+      "title": "GTA 6’s Crazy New Police AI 🚨 #Shorts",
+      "published_at": "2026-12-31T09:51:02.315626+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "Bezq_ddPZzs",
+      "short_id": "VicePulse:oqoxun91_Q4",
+      "streamer": "Cheeto Head",
+      "title": "Cheeto Head's 1-in-a-million escape! 🤯🔥 #Shorts",
+      "published_at": "2026-12-31T09:52:11.292740+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_ai_20270101_s3.mp4",
+      "short_id": "VicePulse:f7DeLvoqMoA",
+      "streamer": "GTA 6 Insider",
+      "title": "The Vice City Secret Returning in GTA 6 🌴🤫 #Shorts",
+      "published_at": "2026-12-31T09:52:31.408369+00:00",
       "viral_score": 9
     }
   ]
