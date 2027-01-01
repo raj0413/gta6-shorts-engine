@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-31T20:13:23.421429+00:00",
+  "last_updated": "2027-01-01T07:12:54.450972+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1944,6 +1944,38 @@
           "created_at": "2026-12-31T20:13:23.421429+00:00"
         }
       ]
+    },
+    "short_LEONIDA_6_v4_20270101_s2.mp4": {
+      "streamer": "LEONIDA 6",
+      "title": "The GTA 6 Skyline Secret Nobody Noticed #Shorts",
+      "first_scouted": "2027-01-01T07:11:15.483121+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "The GTA 6 Skyline Secret Nobody Noticed #Shorts",
+          "short_id": "LEONIDA 6:YyQTFaIskAc",
+          "viral_score": 9,
+          "created_at": "2027-01-01T07:11:15.483121+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_v4_20270101_s2.mp4": {
+      "streamer": "VicePulse",
+      "title": "GTA 6 Will Ruin Tryhards #Shorts",
+      "first_scouted": "2027-01-01T07:12:54.450972+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6 Will Ruin Tryhards #Shorts",
+          "short_id": "VicePulse:vtMfVZ2PRMo",
+          "viral_score": 9,
+          "created_at": "2027-01-01T07:12:54.450972+00:00"
+        }
+      ]
     }
   },
   "clips_published": [
@@ -3209,6 +3241,22 @@
       "streamer": "GTA 6 Insider",
       "title": "Rockstar Hid This GTA 6 Secret In Plain Sight! 😱! #Shorts",
       "published_at": "2026-12-31T20:13:23.421429+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_v4_20270101_s2.mp4",
+      "short_id": "LEONIDA 6:YyQTFaIskAc",
+      "streamer": "LEONIDA 6",
+      "title": "The GTA 6 Skyline Secret Nobody Noticed #Shorts",
+      "published_at": "2027-01-01T07:11:15.483121+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_v4_20270101_s2.mp4",
+      "short_id": "VicePulse:vtMfVZ2PRMo",
+      "streamer": "VicePulse",
+      "title": "GTA 6 Will Ruin Tryhards #Shorts",
+      "published_at": "2027-01-01T07:12:54.450972+00:00",
       "viral_score": 9
     }
   ]
