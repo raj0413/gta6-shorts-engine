@@ -2,12 +2,10 @@ name: 🚀 Autonomous Daily GTA 6 Shorts Publisher & Safety Engine
 
 on:
   schedule:
-    # 02:30 UTC = 08:00 AM IST (Morning slot 1 & 2 quota reset & schedule)
+    # 02:30 UTC = 08:00 AM IST (Schedule tomorrow's 2 QA-gated v4.0 Shorts)
     - cron: '30 2 * * *'
-    # 06:30 UTC = 12:00 PM IST (Noon slot sweep)
-    - cron: '30 6 * * *'
-    # 12:30 UTC = 06:00 PM IST (Evening prime-time quota reset & remaining slots sweep)
-    - cron: '30 12 * * *'
+    # 10:30 UTC = 04:00 PM IST (Sweep any missing slot for tomorrow)
+    - cron: '30 10 * * *'
 
   workflow_dispatch:
     inputs:
