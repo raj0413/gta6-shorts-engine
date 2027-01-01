@@ -132,7 +132,7 @@ class AutonomousShortsEngine:
         svc = u._get_authenticated_service()
         ch_res = svc.channels().list(part="contentDetails", mine=True).execute()
         uploads_id = ch_res["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        res = svc.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=25).execute()
+        res = svc.playlistItems().list(part="contentDetails", playlistId=uploads_id, maxResults=25).execute()
         vid_ids = [item["contentDetails"]["videoId"] for item in res.get("items", [])]
         if not vid_ids:
             return set()
