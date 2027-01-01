@@ -76,43 +76,43 @@ BROLL_SOURCES = {
     "launch": ("rz1B4B2yBZY", BROLL_DIR / "gta6_launch.mp4", "crop=1920:960:0:60,"),
 }
 
-# 29 visually verified, 100% CLEAN, text-free cinematic shots mapped from contact sheets.
+# 28 100%-EXACT, PIL-verified, text-free, logo-free, zero-bar cinematic shots across
+# all 3 official Rockstar trailers (Trailer 1, Trailer 2, Launch Trailer).
 # Format: (source_key, start_sec, duration_sec, tags_list)
 TAGGED_BROLL_SHOTS: List[Tuple[str, float, float, List[str]]] = [
-    # Trailer 1 (QdBZY2fkU-0)
-    ("trailer1", 11.2, 3.2, ["beach", "city", "skyline", "map", "ocean", "crowd", "vice", "leonida", "day", "detail"]),
-    ("trailer1", 19.0, 3.3, ["beach", "crowd", "npc", "detail", "ocean", "water", "people", "realistic", "leonida", "walk"]),
-    ("trailer1", 23.2, 3.1, ["car", "drive", "night", "neon", "city", "skyline", "highway", "road", "vice"]),
-    ("trailer1", 31.2, 3.2, ["neon", "car", "cars", "night", "city", "street", "npc", "crowd", "lighting", "vice"]),
-    ("trailer1", 43.2, 3.1, ["car", "drift", "chaos", "street", "action", "chase", "reckless", "escape", "smoke"]),
-    ("trailer1", 60.6, 2.5, ["jason", "car", "drive", "highway", "road", "fuel", "trunk", "vehicle", "day"]),
-    ("trailer1", 63.4, 3.0, ["bike", "dirt", "highway", "stunt", "crowd", "wheelie", "road", "chase", "escape"]),
-    ("trailer1", 67.2, 3.0, ["lucia", "jason", "heist", "rob", "store", "crime", "action", "duo", "partner"]),
-    ("trailer1", 74.8, 2.8, ["lucia", "jason", "heist", "rob", "store", "action", "police", "wanted", "escape", "cornered"]),
+    # Trailer 1 (QdBZY2fkU-0 — full 16:9, zero bars)
+    ("trailer1", 8.0, 2.2, ["lucia", "prison", "jail", "sunset", "story", "character", "lighting"]),
+    ("trailer1", 12.0, 2.8, ["ocean", "water", "boat", "aerial", "map", "leonida", "physics", "day"]),
+    ("trailer1", 24.0, 2.8, ["boat", "ocean", "water", "speed", "escape", "action", "chase", "harbor", "skyline"]),
+    ("trailer1", 30.0, 2.2, ["npc", "character", "street", "day", "crowd", "realistic", "detail"]),
+    ("trailer1", 36.0, 3.0, ["bridge", "highway", "map", "plane", "ocean", "aerial", "leonida", "vice", "skyline"]),
+    ("trailer1", 48.0, 2.5, ["alligator", "wildlife", "store", "convenience", "npc", "detail", "chaos", "leonida"]),
+    ("trailer1", 72.0, 2.5, ["car", "muscle", "drift", "highway", "road", "speed", "escape", "driver", "dust", "fuel", "trunk"]),
 
-    # Trailer 2 (VQRLujxTm3c)
-    ("trailer2", 7.0, 3.1, ["truck", "car", "drive", "map", "street", "neighborhood", "day", "leonida", "vehicle"]),
-    ("trailer2", 14.0, 3.0, ["npc", "character", "crowd", "realistic", "detail", "routine", "leonida", "day"]),
-    ("trailer2", 27.5, 3.1, ["jason", "car", "drive", "highway", "road", "getaway", "driver", "sunset", "vehicle"]),
-    ("trailer2", 34.5, 3.1, ["beach", "gym", "muscle", "workout", "npc", "crowd", "realism", "realistic", "detail", "day"]),
-    ("trailer2", 42.0, 3.0, ["city", "street", "car", "drive", "highway", "traffic", "lighting", "vice", "map"]),
-    ("trailer2", 62.5, 3.1, ["lucia", "jason", "duo", "story", "sunset", "palm", "leonida", "vice", "character"]),
-    ("trailer2", 76.5, 3.0, ["lucia", "jason", "duo", "bar", "night", "story", "lighting", "character", "crowd"]),
-    ("trailer2", 104.5, 3.1, ["police", "cop", "cops", "wanted", "arrest", "busted", "jail", "prison", "law", "crime"]),
-    ("trailer2", 111.5, 3.0, ["lucia", "fight", "combat", "action", "jail", "prison", "brawl", "training", "mistake"]),
-    ("trailer2", 118.5, 3.1, ["truck", "car", "night", "chase", "getaway", "escape", "police", "action", "speed", "reckless"]),
-    ("trailer2", 139.5, 3.1, ["bike", "motorcycle", "plane", "sky", "stunt", "escape", "action", "chase", "heist", "spot"]),
-    ("trailer2", 146.5, 3.1, ["lucia", "jason", "car", "getaway", "night", "drive", "heist", "escape", "police", "driver"]),
+    # Trailer 2 (VQRLujxTm3c — letterbox stripped via crop=1920:864:0:108)
+    ("trailer2", 8.0, 3.0, ["ocean", "water", "island", "boat", "map", "aerial", "leonida", "day", "keys"]),
+    ("trailer2", 16.0, 2.8, ["npc", "truck", "character", "realistic", "detail", "routine", "neighborhood", "day"]),
+    ("trailer2", 32.0, 2.8, ["jason", "car", "drive", "highway", "road", "driver", "sunset", "vehicle"]),
+    ("trailer2", 40.0, 2.8, ["beach", "gym", "muscle", "workout", "npc", "crowd", "realism", "realistic", "detail", "day"]),
+    ("trailer2", 48.0, 2.8, ["police", "cop", "cops", "cruiser", "street", "city", "wanted", "vice", "patrol"]),
+    ("trailer2", 56.0, 2.6, ["jason", "prison", "jail", "busted", "police", "wanted", "story", "mistake"]),
+    ("trailer2", 64.0, 2.6, ["lucia", "prison", "jail", "story", "character", "sunset", "fence"]),
+    ("trailer2", 80.0, 2.8, ["lucia", "jason", "duo", "bar", "story", "lighting", "character", "crowd"]),
+    ("trailer2", 112.0, 2.6, ["car", "action", "chase", "traffic", "highway", "street", "vice", "combat"]),
+    ("trailer2", 120.0, 2.6, ["car", "truck", "crash", "action", "chase", "reckless", "mistake", "explosion", "highway"]),
+    ("trailer2", 140.0, 2.8, ["helicopter", "swamp", "boat", "airboat", "chase", "escape", "police", "water", "action"]),
+    ("trailer2", 144.0, 2.5, ["car", "truck", "night", "chase", "getaway", "escape", "police", "speed", "reckless"]),
+    ("trailer2", 150.0, 2.8, ["lucia", "jason", "car", "getaway", "drive", "duo", "heist", "escape", "partner"]),
+    ("trailer2", 156.0, 2.8, ["city", "skyline", "sunset", "map", "lighting", "vice", "highway", "haze"]),
 
-    # Launch Trailer (rz1B4B2yBZY)
-    ("launch", 4.0, 3.0, ["boat", "marina", "water", "ocean", "map", "leonida", "day", "aerial", "skyline", "spot"]),
-    ("launch", 12.0, 3.1, ["ocean", "water", "plane", "seaplane", "beach", "sunset", "lighting", "map", "physics", "leonida"]),
-    ("launch", 16.0, 3.0, ["city", "skyline", "night", "neon", "vice", "map", "lighting", "aerial", "building", "open"]),
-    ("launch", 20.0, 2.8, ["car", "supercar", "fast", "race", "speed", "street", "vehicle", "fuel", "trunk"]),
-    ("launch", 24.0, 3.1, ["lucia", "jason", "car", "drive", "duo", "day", "sunset", "vice", "getaway", "driver"]),
-    ("launch", 48.0, 3.0, ["bike", "dirt", "stunt", "jump", "air", "palm", "sunset", "action", "escape", "spot"]),
-    ("launch", 60.0, 2.8, ["heist", "action", "duo", "lucia", "jason", "fire", "chaos", "fight", "combat"]),
-    ("launch", 68.0, 3.0, ["helicopter", "rooftop", "skyline", "city", "night", "action", "heist", "police", "chase", "escape"]),
+    # Launch Trailer (rz1B4B2yBZY — letterbox stripped via crop=1920:960:0:60)
+    ("launch", 6.0, 2.8, ["boat", "marina", "water", "ocean", "map", "leonida", "day", "aerial", "spot"]),
+    ("launch", 12.0, 2.6, ["marina", "boat", "npc", "character", "story", "harbor", "day", "detail"]),
+    ("launch", 18.0, 3.0, ["city", "skyline", "night", "neon", "vice", "map", "lighting", "aerial", "rooftop"]),
+    ("launch", 36.0, 2.6, ["sunset", "lighting", "city", "window", "view", "story", "lucia", "jason"]),
+    ("launch", 48.0, 2.8, ["police", "cop", "cops", "cruiser", "beach", "street", "wanted", "vice", "patrol", "chase"]),
+    ("launch", 60.0, 2.6, ["heist", "rob", "store", "rifle", "crime", "action", "duo", "partner", "mask"]),
+    ("launch", 72.0, 2.6, ["sniper", "rooftop", "night", "neon", "skyline", "city", "action", "combat", "police", "heist"]),
 ]
 
 FALLBACK_TOPICS_BY_CHANNEL = {
