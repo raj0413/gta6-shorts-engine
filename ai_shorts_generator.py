@@ -1,16 +1,20 @@
 """
-ai_shorts_generator.py (v4.0 — Broadcast-Quality Multi-Scene GTA 6 Shorts Engine)
-=================================================================================
-Fixes EVERY quality defect from v3.0:
-  1. Passes boundary="WordBoundary" to edge-tts (v7+ requirement) and aborts if word_timings < 8.
-  2. Builds a fast-paced 5-6 scene vertical B-roll sequence from assets/broll/ (official GTA 6
-     bright trailer video, audio stripped) OR bright local clips — zero dark static loops.
-  3. Exact 1080x1920 with setsar=1 (square pixels, zero vertical stretching).
-  4. Zero fake "Credit: @ViceNews" watermarks on original AI Shorts.
-  5. Mixes voiceover + original copyright-free stereo BGM (assets/bgm_dark_pulse.wav) -> 44.1kHz stereo.
-  6. Similarity-based anti-duplicate title guard (blocks near-identical rephrases).
-  7. Channel differentiation: distinct topics, prompts, and neural voices per channel.
-  8. Full ffprobe QA Gate before any file can be accepted or uploaded.
+ai_shorts_generator.py (v4.1 — Scene-Matched Multi-Trailer GTA 6 Shorts Engine)
+===============================================================================
+Upgrades over v4.0:
+  1. Expands verified clean B-roll pool from 9 shots (Trailer 1 only) to 29 TAGGED,
+     text-free, cinematic shots across ALL 3 official Rockstar trailers:
+       - Trailer 1 (QdBZY2fkU-0)
+       - Trailer 2 (VQRLujxTm3c)
+       - Launch Trailer (rz1B4B2yBZY)
+     (Video-only downloads — zero licensed music, zero Content ID risk.)
+  2. Script-to-Visual Scene Matching: scores all 29 shots against the script/hook/title
+     so Frame 1 ALWAYS matches the hook and cuts diversify across all 3 trailers.
+  3. Post-Launch 2027 Content Framing: drops outdated "before launch / leaks" scripts in
+     favor of real GTA 6 gameplay details, secrets, mechanics, and player tips.
+  4. Keeps every v4.0 quality guarantee: boundary="WordBoundary" (edge-tts v7+),
+     exact 1080x1920 SAR=1:1, auto-synthesized copyright-free stereo 44.1kHz BGM,
+     zero fake @ViceNews credits, cross-channel similarity duplicate blocking, QA gate.
 """
 
 import asyncio
@@ -39,78 +43,110 @@ STOPWORDS = {
 
 CHANNEL_PROFILES = {
     "LEONIDA 6": {
-        "focus": "hidden GTA 6 trailer details, Vice City map secrets, and verified Rockstar discoveries",
+        "focus": "hidden GTA 6 details, Vice City map secrets, NPC realism, and visual discoveries (GTA 6 is OUT NOW)",
         "voices": ["en-US-ChristopherNeural", "en-US-GuyNeural"],
         "angles": [
-            "a tiny Vice City license plate or highway sign detail hidden in the GTA 6 trailer",
-            "why Leonida's swamp and beach lighting looks way more realistic than GTA 5",
-            "how Rockstar redesigned NPC crowds and social media reactions in GTA 6",
-            "one subtle detail inside the GTA 6 convenience store scene fans missed",
-            "the biggest clue about Leonida's highway system and multiple cities",
-            "hidden aviation and boat traffic details spotted in the GTA 6 skyline",
+            "a hidden detail on Vice City's beaches or boardwalk most GTA 6 players walk right past",
+            "why Leonida's neon skyline and ocean lighting look shockingly real in GTA 6",
+            "an unbelievable NPC routine or beach crowd reaction players discovered in GTA 6",
+            "a wild stunt spot involving dirt bikes, planes, or marinas inside GTA 6",
+            "a subtle convenience store or city street detail Rockstar sneaked into GTA 6",
+            "why the Vice City night skyline hits differently from every other open-world game",
         ],
     },
     "VicePulse": {
-        "focus": "bold GTA 6 gameplay theories, Lucia and Jason dynamics, police AI, and comparisons",
+        "focus": "high-stakes GTA 6 gameplay mechanics, police AI, Lucia & Jason heist tips, and player mistakes (GTA 6 is OUT NOW)",
         "voices": ["en-US-EricNeural", "en-US-BrianMultilingualNeural"],
         "angles": [
-            "how Lucia and Jason switching could change solo heists in GTA 6",
-            "why GTA 6 wanted levels might feel terrifying compared to GTA 5 cops",
-            "what realistic car fuel, trunks, and weapon carry limits could mean in GTA 6",
-            "how hurricane weather and flooded streets could transform Vice City chases",
-            "why day-one players will probably get busted in the first 10 minutes of GTA 6",
-            "the risk-reward dilemma between fast escapes and keeping stolen loot in GTA 6",
+            "why GTA 6 police chases punish sloppy getaway drivers way faster than GTA 5",
+            "the smartest way to pull off Lucia and Jason store heists without getting cornered",
+            "a realistic car trunk, fuel, or vehicle mechanic that ruins reckless players in GTA 6",
+            "the #1 mistake players make during high-speed night escapes in Vice City",
+            "how rooftop, helicopter, and motorcycle escapes completely change wanted chases in GTA 6",
+            "why GTA 6 combat, jail, and wanted consequences make players rethink every crime",
         ],
     },
 }
 
-# Verified 100% CLEAN, text-free, cinematic GTA 6 Trailer 1 shots (mapped via contact sheet;
-# excludes ESRB card, Rockstar text cards, nightclub, pool, and all in-trailer TikTok/IG UI overlays)
-TRAILER1_BRIGHT_SEGMENTS = [
-    (11.2, 3.2),   # Aerial Vice City beach, yellow umbrellas & skyline
-    (19.0, 3.4),   # Sunny boardwalk & turquoise shoreline
-    (23.2, 3.2),   # Night convertible heading into neon skyline
-    (31.2, 3.3),   # Iconic Ocean Drive neon strip & supercars
-    (43.2, 3.2),   # Aerial street drift burnout smoke
-    (60.6, 2.5),   # Jason driving classic car in sunlight (after news card)
-    (63.4, 3.0),   # Dirt bike wheelie squad rolling down highway
-    (67.2, 3.1),   # Lucia & Jason entering store with bandanas
-    (74.8, 2.8),   # Iconic Lucia & Jason kicking open store doors
+# Official Rockstar video-only B-roll sources (audio stripped completely; zero Content ID risk)
+BROLL_SOURCES = {
+    "trailer1": ("QdBZY2fkU-0", BROLL_DIR / "gta6_trailer1.mp4"),
+    "trailer2": ("VQRLujxTm3c", BROLL_DIR / "gta6_trailer2.mp4"),
+    "launch": ("rz1B4B2yBZY", BROLL_DIR / "gta6_launch.mp4"),
+}
+
+# 29 visually verified, 100% CLEAN, text-free cinematic shots mapped from contact sheets.
+# Format: (source_key, start_sec, duration_sec, tags_list)
+TAGGED_BROLL_SHOTS: List[Tuple[str, float, float, List[str]]] = [
+    # Trailer 1 (QdBZY2fkU-0)
+    ("trailer1", 11.2, 3.2, ["beach", "city", "skyline", "map", "ocean", "crowd", "vice", "leonida", "day", "detail"]),
+    ("trailer1", 19.0, 3.3, ["beach", "crowd", "npc", "detail", "ocean", "water", "people", "realistic", "leonida", "walk"]),
+    ("trailer1", 23.2, 3.1, ["car", "drive", "night", "neon", "city", "skyline", "highway", "road", "vice"]),
+    ("trailer1", 31.2, 3.2, ["neon", "car", "cars", "night", "city", "street", "npc", "crowd", "lighting", "vice"]),
+    ("trailer1", 43.2, 3.1, ["car", "drift", "chaos", "street", "action", "chase", "reckless", "escape", "smoke"]),
+    ("trailer1", 60.6, 2.5, ["jason", "car", "drive", "highway", "road", "fuel", "trunk", "vehicle", "day"]),
+    ("trailer1", 63.4, 3.0, ["bike", "dirt", "highway", "stunt", "crowd", "wheelie", "road", "chase", "escape"]),
+    ("trailer1", 67.2, 3.0, ["lucia", "jason", "heist", "rob", "store", "crime", "action", "duo", "partner"]),
+    ("trailer1", 74.8, 2.8, ["lucia", "jason", "heist", "rob", "store", "action", "police", "wanted", "escape", "cornered"]),
+
+    # Trailer 2 (VQRLujxTm3c)
+    ("trailer2", 7.0, 3.1, ["truck", "car", "drive", "map", "street", "neighborhood", "day", "leonida", "vehicle"]),
+    ("trailer2", 14.0, 3.0, ["npc", "character", "crowd", "realistic", "detail", "routine", "leonida", "day"]),
+    ("trailer2", 27.5, 3.1, ["jason", "car", "drive", "highway", "road", "getaway", "driver", "sunset", "vehicle"]),
+    ("trailer2", 34.5, 3.1, ["beach", "gym", "muscle", "workout", "npc", "crowd", "realism", "realistic", "detail", "day"]),
+    ("trailer2", 42.0, 3.0, ["city", "street", "car", "drive", "highway", "traffic", "lighting", "vice", "map"]),
+    ("trailer2", 62.5, 3.1, ["lucia", "jason", "duo", "story", "sunset", "palm", "leonida", "vice", "character"]),
+    ("trailer2", 76.5, 3.0, ["lucia", "jason", "duo", "bar", "night", "story", "lighting", "character", "crowd"]),
+    ("trailer2", 104.5, 3.1, ["police", "cop", "cops", "wanted", "arrest", "busted", "jail", "prison", "law", "crime"]),
+    ("trailer2", 111.5, 3.0, ["lucia", "fight", "combat", "action", "jail", "prison", "brawl", "training", "mistake"]),
+    ("trailer2", 118.5, 3.1, ["truck", "car", "night", "chase", "getaway", "escape", "police", "action", "speed", "reckless"]),
+    ("trailer2", 139.5, 3.1, ["bike", "motorcycle", "plane", "sky", "stunt", "escape", "action", "chase", "heist", "spot"]),
+    ("trailer2", 146.5, 3.1, ["lucia", "jason", "car", "getaway", "night", "drive", "heist", "escape", "police", "driver"]),
+
+    # Launch Trailer (rz1B4B2yBZY)
+    ("launch", 4.0, 3.0, ["boat", "marina", "water", "ocean", "map", "leonida", "day", "aerial", "skyline", "spot"]),
+    ("launch", 12.0, 3.1, ["ocean", "water", "plane", "seaplane", "beach", "sunset", "lighting", "map", "physics", "leonida"]),
+    ("launch", 16.0, 3.0, ["city", "skyline", "night", "neon", "vice", "map", "lighting", "aerial", "building", "open"]),
+    ("launch", 20.0, 2.8, ["car", "supercar", "fast", "race", "speed", "street", "vehicle", "fuel", "trunk"]),
+    ("launch", 24.0, 3.1, ["lucia", "jason", "car", "drive", "duo", "day", "sunset", "vice", "getaway", "driver"]),
+    ("launch", 48.0, 3.0, ["bike", "dirt", "stunt", "jump", "air", "palm", "sunset", "action", "escape", "spot"]),
+    ("launch", 60.0, 2.8, ["heist", "action", "duo", "lucia", "jason", "fire", "chaos", "fight", "combat"]),
+    ("launch", 68.0, 3.0, ["helicopter", "rooftop", "skyline", "city", "night", "action", "heist", "police", "chase", "escape"]),
 ]
 
 FALLBACK_TOPICS_BY_CHANNEL = {
     "LEONIDA 6": [
         {
-            "title": "Nobody Caught This Vice City Highway Clue #Shorts",
-            "hook": "MISSED THIS GTA 6 CLUE",
-            "script": "Look at the highway signs sweeping across Vice City in GTA 6. Every exit name points toward a completely separate region of Leonida, hinting at a map way bigger than Los Santos. From glowing neon bridges to crowded beaches, almost every frame hides a real world detail. Would you explore downtown or the swamps first? Subscribe for daily GTA 6 breakdowns.",
+            "title": "The Beach Detail Most GTA 6 Players Walk Past #Shorts",
+            "hook": "MISSED THIS BEACH DETAIL",
+            "script": "Stop sprinting across the GTA 6 beach and watch the NPCs around you for ten seconds. People work out, walk dogs, react to passing noise, and crowd the boardwalk with totally different routines depending on the hour. That ocean haze and sunlight shift turns every stroll into a movie scene. Which spot in Leonida is your favorite? Subscribe for daily GTA 6.",
         },
         {
-            "title": "Why GTA 6 Crowds Feel Uncomfortably Real #Shorts",
-            "hook": "GTA 6 CROWDS ARE INSANE",
-            "script": "Watch the background characters in GTA 6 and you will never look at GTA 5 the same again. NPCs record fights on their phones, react with unique body language, and fill entire beaches with believable routines. Rockstar stopped building copy-paste crowds and built living districts instead. Drop a follow and subscribe for daily GTA 6 details.",
+            "title": "Why GTA 6 Night Skyline Hits Different #Shorts",
+            "hook": "LOOK AT THAT SKYLINE",
+            "script": "Fly over Vice City at night in GTA 6 and stare at how far the neon city actually stretches. Every rooftop, highway bridge, and waterfront marina reflects warm glow across the ocean water without looking flat or copied. It makes Los Santos feel tiny by comparison. Have you explored the marina at sunset yet? Subscribe for daily GTA 6.",
         },
         {
-            "title": "The Lighting Upgrade Everyone Overlooked In GTA 6 #Shorts",
-            "hook": "LOOK AT THAT LIGHTING",
-            "script": "Forget explosions for one second and stare at the sunset bouncing off cars in GTA 6. Real humid haze, glowing reflections across wet asphalt, and warm neon bleeding onto palm trees make Vice City look genuinely photographic. Every frame shifts mood from sunrise to midnight instantly. Subscribe if you are ready for GTA 6.",
+            "title": "This Insane GTA 6 Stunt Spot Changes Everything #Shorts",
+            "hook": "TRY THIS STUNT SPOT",
+            "script": "Most players rush straight into GTA 6 missions and completely skip the wild stunt lines near the highway and marina. Grab a dirt bike at sunset and you can launch across bridges, chase low-flying planes, and escape cops straight through narrow alleys. Which ride do you use for stunts? Subscribe for daily GTA 6.",
         },
     ],
     "VicePulse": [
         {
-            "title": "Why GTA 6 Police Might Finally Outsmart You #Shorts",
-            "hook": "COPS WILL OUTSMART YOU",
-            "script": "Running away from a five star chase in GTA 6 will not be as simple as hiding in a tunnel. Reports and patents point to smarter police cordons, vehicle tracking, and witnesses who actually describe your ride. One sloppy getaway could ruin an entire heist before it starts. Think you could survive Leonida? Subscribe for daily GTA 6 theories.",
+            "title": "Why GTA 6 Police Catch Sloppy Drivers Instantly #Shorts",
+            "hook": "COPS CATCH YOU FAST",
+            "script": "Old GTA 5 getaway habits will get you busted fast in GTA 6. The police react faster, box off narrow night streets, and punish reckless drivers who crash one block after a store heist. If you do not plan a clean vehicle swap or helicopter route, that chase ends inside jail fast. What is your best escape trick? Subscribe for daily GTA 6.",
         },
         {
-            "title": "How Lucia And Jason Change Heists Forever #Shorts",
-            "hook": "HEISTS ARE CHANGING FOREVER",
-            "script": "Having two partners who actually trust each other flips every GTA mission on its head. Imagine one holding back traffic while the other clears the vault and swaps getaway cars on the fly. Clean teamwork could unlock huge payouts, while panic gets you surrounded fast. Which character are you playing first? Subscribe for more GTA 6 breakdowns.",
+            "title": "The #1 Mistake On Lucia And Jason Heists #Shorts",
+            "hook": "STOP MAKING THIS MISTAKE",
+            "script": "Rushing inside a convenience store without scouting your exit is the fastest way to ruin a Lucia and Jason heist in GTA 6. One sloppy turn traps both partners while police close the street outside. Park your getaway car facing traffic, keep the engine angle clean, and move fast before sirens surround the block. Play smart or get busted? Subscribe for daily GTA 6.",
         },
         {
-            "title": "Day One In Vice City Will Humble Everyone #Shorts",
-            "hook": "DAY ONE WILL HUMBLE YOU",
-            "script": "The first hour in GTA 6 is going to catch veterans completely off guard. Between faster traffic, unpredictable roadside chaos, wildlife lurking off the highway, and stricter police response, old GTA 5 habits might get you busted instantly. Surviving Leonida means actually paying attention to the map. Subscribe before launch day.",
+            "title": "Why Night Chases In GTA 6 Feel Brutal #Shorts",
+            "hook": "NIGHT CHASES ARE BRUTAL",
+            "script": "Getting spotted at night in Vice City feels completely different from daytime escapes in GTA 6. Dark alleys hide sudden roadblocks, neon traffic blinds your corners, and helicopters light up every rooftop you try to hide on. One tiny crash sends your wanted level spiraling out of control. Can you survive five stars at midnight? Subscribe for daily GTA 6.",
         },
     ],
 }
@@ -121,12 +157,10 @@ def _title_tokens(title: str) -> Set[str]:
     return {w for w in clean.split() if len(w) > 2 and w not in STOPWORDS}
 
 
-def is_title_too_similar(candidate: str, existing_titles_lower: Set[str], threshold: float = 0.62) -> bool:
+def is_title_too_similar(candidate: str, existing_titles_lower: Set[str], threshold: float = 0.60) -> bool:
     """Rejects exact duplicates AND near-duplicate rephrases via Jaccard overlap."""
     cand_norm = candidate.strip().lower()
-    if not cand_norm:
-        return True
-    if cand_norm in existing_titles_lower:
+    if not cand_norm or cand_norm in existing_titles_lower:
         return True
     cand_toks = _title_tokens(cand_norm)
     if not cand_toks:
@@ -150,7 +184,7 @@ class AIShortsGenerator:
         existing_titles_lower: Set[str],
         channel_name: str = "LEONIDA 6",
     ) -> Dict[str, str]:
-        """Generates a unique, non-duplicate 21-25s GTA 6 script tailored to the specific channel."""
+        """Generates a unique, post-launch 2027 GTA 6 Shorts script tailored to the channel."""
         profile = CHANNEL_PROFILES.get(channel_name, CHANNEL_PROFILES["LEONIDA 6"])
 
         if GEMINI_API_KEY:
@@ -158,17 +192,17 @@ class AIShortsGenerator:
                 from google import genai
                 client = genai.Client(api_key=GEMINI_API_KEY)
                 angle = random.choice(profile["angles"])
-                recent_sample = ", ".join(sorted(list(existing_titles_lower))[-12:])
+                recent_sample = ", ".join(sorted(list(existing_titles_lower))[-14:])
                 prompt = (
-                    f"You are writing a high-retention YouTube Short for a GTA 6 channel focused on: {profile['focus']}.\n"
+                    f"You are writing a high-retention YouTube Short in 2027 (GTA 6 is ALREADY OUT) for a channel focused on: {profile['focus']}.\n"
                     f"Topic angle: {angle}.\n"
-                    f"Avoid repeating or closely paraphrasing these existing titles: [{recent_sample}].\n"
+                    f"Do NOT repeat or paraphrase these existing titles: [{recent_sample}].\n"
                     f"Strict rules:\n"
-                    f"1. Start immediately with a curiosity-gap sentence (no 'Hey guys', no intro fluff).\n"
-                    f"2. Write 52 to 68 words total (~20-25 seconds spoken naturally).\n"
-                    f"3. Do NOT claim fake leaked coordinates or fabricated specific dates; frame theories honestly.\n"
-                    f"4. End with a natural short question + 'Subscribe for daily GTA 6.'\n"
-                    f"5. Title: under 55 chars, punchy curiosity gap, end with #Shorts, NO emojis needed.\n"
+                    f"1. NEVER say 'before launch', 'when GTA 6 drops', 'leaks', or 'rumors'. Talk about GTA 6 as a playable game right now.\n"
+                    f"2. Start immediately with a punchy curiosity-gap hook (max 12 words, no 'Hey guys').\n"
+                    f"3. Total script: 52 to 66 words (~20-24s spoken naturally).\n"
+                    f"4. End with a quick comment question + 'Subscribe for daily GTA 6.'\n"
+                    f"5. Title: under 55 chars, strong curiosity gap, end with #Shorts, NO emojis.\n"
                     f"6. Hook: 3 to 5 words, ALL CAPS, plain ASCII only (NO emojis).\n"
                     f'Return valid JSON only: {{"title": "...", "hook": "...", "script": "..."}}'
                 )
@@ -191,7 +225,6 @@ class AIShortsGenerator:
         for item in pool:
             if not is_title_too_similar(item["title"], existing_titles_lower):
                 return item
-        # Last resort unique angle marker (never append ugly '!!')
         chosen = pool[0]
         return {
             "title": chosen["title"],
@@ -297,51 +330,118 @@ class AIShortsGenerator:
         except Exception:
             return 22.0
 
-    def _ensure_broll_available(self) -> Optional[Path]:
-        """Returns a verified GTA 6 video-only B-roll source inside assets/broll/."""
-        existing = [p for p in BROLL_DIR.glob("*.mp4") if p.stat().st_size > 2_000_000]
-        if existing:
-            return random.choice(existing)
-        # Attempt cloud/local silent download of official GTA 6 Trailer 1 video stream (NO audio/music)
-        target = BROLL_DIR / "gta6_trailer1.mp4"
-        dl = self.renderer.download_video_slice(
-            "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-            "QdBZY2fkU-0",
-            0.0,
-            88.0,
-            output_path=target,
-            video_only=True,
-        )
-        return dl if (dl and dl.exists() and dl.stat().st_size > 2_000_000) else None
+    def _ensure_broll_bank(self) -> Dict[str, Path]:
+        """Ensures all 3 official Rockstar video-only trailers are cached locally/on cloud."""
+        available: Dict[str, Path] = {}
+        for key, (vid_id, path) in BROLL_SOURCES.items():
+            if path.exists() and path.stat().st_size > 2_000_000:
+                available[key] = path
+                continue
+            dl = self.renderer.download_video_slice(
+                f"https://www.youtube.com/watch?v={vid_id}",
+                vid_id,
+                0.0,
+                168.0 if key == "trailer2" else 91.0,
+                output_path=path,
+                video_only=True,
+            )
+            if dl and dl.exists() and dl.stat().st_size > 2_000_000:
+                available[key] = dl
+        logger.info(f"B-roll bank ready: {sorted(available.keys())} ({len(available)}/3 official trailers)")
+        return available
 
-    def _build_multiscene_bg(self, target_duration: float, out_bg: Path) -> bool:
+    def _select_matched_shots(
+        self,
+        available_bank: Dict[str, Path],
+        hook: str,
+        title: str,
+        script: str,
+        target_duration: float,
+    ) -> List[Tuple[Path, float, float, str]]:
         """
-        Builds a bright, fast-paced multi-cut 1080x1920 SAR=1:1 silent visual track
-        matching target_duration, cutting every ~3.8s with subtle alternating zoom.
+        Scores every tagged shot across all available trailers against the script text.
+        Shot #1 (0-3s scroll-stopper) prioritizes hook/title keywords strongly.
+        Enforces trailer diversity (avoids repeating consecutive shots from the same trailer when possible).
         """
-        broll = self._ensure_broll_available()
-        seg_len = 3.8
-        n_segs = max(4, int(target_duration // seg_len) + 1)
+        hook_text = f"{hook} {title}".lower()
+        body_text = script.lower()
+        hook_words = set(re.findall(r"[a-z]{3,}", hook_text))
+        body_words = set(re.findall(r"[a-z]{3,}", body_text))
 
+        scored: List[Tuple[float, str, float, float, List[str]]] = []
+        for src_key, start, dur, tags in TAGGED_BROLL_SHOTS:
+            if src_key not in available_bank:
+                continue
+            tag_set = set(tags)
+            score = 0.0
+            for t in tag_set:
+                if t in hook_words:
+                    score += 4.0
+                elif t in hook_text:
+                    score += 2.5
+                if t in body_words:
+                    score += 1.6
+                elif t in body_text:
+                    score += 0.8
+            # Tiny random tiebreaker so identical themes still vary visuals across runs
+            score += random.uniform(0.0, 1.2)
+            scored.append((score, src_key, start, dur, tags))
+
+        scored.sort(key=lambda x: x[0], reverse=True)
+
+        selected: List[Tuple[Path, float, float, str]] = []
+        total = 0.0
+        last_src = ""
+        used_keys: Set[Tuple[str, float]] = set()
+
+        # Pass 1: greedy highest-score with trailer alternation
+        while total < target_duration + 1.0 and len(selected) < 12:
+            pick = None
+            for cand in scored:
+                s, sk, st, d, tags = cand
+                if (sk, st) in used_keys:
+                    continue
+                if len(available_bank) > 1 and sk == last_src:
+                    continue
+                pick = cand
+                break
+            if pick is None:
+                for cand in scored:
+                    if (cand[1], cand[2]) not in used_keys:
+                        pick = cand
+                        break
+            if pick is None:
+                break
+            s, sk, st, d, tags = pick
+            used_keys.add((sk, st))
+            last_src = sk
+            selected.append((available_bank[sk], st, d, f"{sk}@{st:.1f}s({','.join(tags[:2])})"))
+            total += d
+
+        logger.info(f"Matched {len(selected)} shots to script: {[x[3] for x in selected[:4]]}...")
+        return selected
+
+    def _build_multiscene_bg(
+        self,
+        target_duration: float,
+        out_bg: Path,
+        hook: str = "",
+        title: str = "",
+        script: str = "",
+    ) -> bool:
+        """Builds a fast-paced, script-matched multi-trailer 1080x1920 SAR=1:1 silent video track."""
+        bank = self._ensure_broll_bank()
         seg_files: List[Path] = []
         try:
-            if broll:
-                broll_dur = self._get_media_duration(broll)
-                # Use curated bright segments when trailer1 is loaded
-                if "trailer1" in broll.name.lower() and broll_dur >= 72.0:
-                    chosen = list(TRAILER1_BRIGHT_SEGMENTS)
-                    random.shuffle(chosen)
-                    plan = [(broll, s, min(d, seg_len), False) for s, d in chosen[:n_segs]]
-                else:
-                    usable = max(8.0, broll_dur - seg_len - 2.0)
-                    step = usable / max(1, n_segs)
-                    plan = [(broll, 2.0 + i * step, seg_len, False) for i in range(n_segs)]
+            plan: List[Tuple[Path, float, float, bool]] = []
+            if bank:
+                matched = self._select_matched_shots(bank, hook, title, script, target_duration)
+                plan = [(p, st, d, False) for p, st, d, _label in matched]
             else:
-                # Fallback: pick MULTIPLE distinct large local gameplay clips (bottom half cropped cleanly)
                 locals_list = sorted(
                     [
                         p for p in OUTPUT_DIR.glob("short_*.mp4")
-                        if "_ai_" not in p.name and "_v2_" not in p.name and p.stat().st_size > 15_000_000
+                        if "_ai_" not in p.name and "_v2_" not in p.name and "_v4_" not in p.name and p.stat().st_size > 15_000_000
                     ],
                     key=lambda p: p.stat().st_size,
                     reverse=True,
@@ -350,12 +450,11 @@ class AIShortsGenerator:
                     logger.error("No B-roll or local gameplay clips available.")
                     return False
                 random.shuffle(locals_list)
-                plan = []
+                n_segs = max(5, int(target_duration // 3.1) + 1)
                 for i in range(n_segs):
                     src = locals_list[i % len(locals_list)]
                     src_dur = self._get_media_duration(src)
-                    start = random.uniform(4.0, max(5.0, src_dur - seg_len - 2.0))
-                    plan.append((src, start, seg_len, True))
+                    plan.append((src, random.uniform(4.0, max(5.0, src_dur - 5.0)), 3.2, True))
 
             for idx, (src, start, dur, is_splitscreen) in enumerate(plan):
                 seg_out = TEMP_DIR / f"{out_bg.stem}_seg{idx}.mp4"
@@ -408,7 +507,7 @@ class AIShortsGenerator:
             )
             concat_list.unlink(missing_ok=True)
             if out_bg.exists() and out_bg.stat().st_size > 500_000:
-                logger.info(f"Built multi-scene B-roll ({len(seg_files)} cuts, {target_duration:.1f}s).")
+                logger.info(f"Built scene-matched multi-trailer B-roll ({len(seg_files)} cuts, {target_duration:.1f}s).")
                 return True
             logger.error(f"Concat B-roll failed: {res.stderr[-250:]}")
             return False
@@ -423,7 +522,7 @@ class AIShortsGenerator:
         channel_handle: Optional[str] = None,
         channel_name: str = "LEONIDA 6",
     ) -> Tuple[Optional[Path], Dict[str, str]]:
-        """Generates a QA-verified, multi-scene, stereo-mixed, real-captioned GTA 6 Short."""
+        """Generates a QA-verified, scene-matched multi-trailer GTA 6 Short."""
         meta = self.generate_script_and_title(existing_titles_lower, channel_name=channel_name)
         stem = Path(output_filename).stem
         voice_mp3 = TEMP_DIR / f"{stem}_voice.mp3"
@@ -437,7 +536,9 @@ class AIShortsGenerator:
 
         dur = max(14.0, min(32.0, self._get_media_duration(voice_mp3) + 0.5))
 
-        if not self._build_multiscene_bg(dur, bg_mp4):
+        if not self._build_multiscene_bg(
+            dur, bg_mp4, hook=meta["hook"], title=meta["title"], script=meta["script"]
+        ):
             voice_mp3.unlink(missing_ok=True)
             return None, meta
 
@@ -476,7 +577,7 @@ class AIShortsGenerator:
                 "ffmpeg", "-y",
                 "-i", str(bg_mp4),
                 "-i", str(voice_mp3),
-                "-stream_loop", "-1", "-i", str(BGM_PATH),
+                "-stream_loop", "-1", "-i", str(bgm_file),
                 "-filter_complex", filter_complex,
                 "-map", "[vout]",
                 "-map", "[aout]",
