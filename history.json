@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2027-01-01T07:12:54.450972+00:00",
+  "last_updated": "2027-01-01T07:19:47.568838+00:00",
   "processed_videos": {
     "custom_clip": {
       "streamer": "CarryisLive",
@@ -1976,6 +1976,70 @@
           "created_at": "2027-01-01T07:12:54.450972+00:00"
         }
       ]
+    },
+    "short_LEONIDA_6_v4_20270102_s1.mp4": {
+      "streamer": "LEONIDA 6",
+      "title": "The Crazy GTA 6 Trailer Secret #Shorts",
+      "first_scouted": "2027-01-01T07:17:56.451838+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "The Crazy GTA 6 Trailer Secret #Shorts",
+          "short_id": "LEONIDA 6:IL2iY_3epDU",
+          "viral_score": 9,
+          "created_at": "2027-01-01T07:17:56.451838+00:00"
+        }
+      ]
+    },
+    "short_LEONIDA_6_v4_20270102_s2.mp4": {
+      "streamer": "LEONIDA 6",
+      "title": "The terrifying truth about GTA 6 NPCs #Shorts",
+      "first_scouted": "2027-01-01T07:18:34.360053+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "The terrifying truth about GTA 6 NPCs #Shorts",
+          "short_id": "LEONIDA 6:gvBIw11ZAjk",
+          "viral_score": 9,
+          "created_at": "2027-01-01T07:18:34.360053+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_v4_20270102_s1.mp4": {
+      "streamer": "VicePulse",
+      "title": "You will get arrested instantly in GTA 6 #Shorts",
+      "first_scouted": "2027-01-01T07:19:11.139988+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "You will get arrested instantly in GTA 6 #Shorts",
+          "short_id": "VicePulse:yeR2nvRAleo",
+          "viral_score": 9,
+          "created_at": "2027-01-01T07:19:11.139988+00:00"
+        }
+      ]
+    },
+    "short_VicePulse_v4_20270102_s2.mp4": {
+      "streamer": "VicePulse",
+      "title": "GTA 6 Will Ruin Your Favorite Getaway #Shorts",
+      "first_scouted": "2027-01-01T07:19:47.568838+00:00",
+      "clips": [
+        {
+          "start": 0.0,
+          "end": 26.0,
+          "duration": 26.0,
+          "short_title": "GTA 6 Will Ruin Your Favorite Getaway #Shorts",
+          "short_id": "VicePulse:rsd3jrTzuyk",
+          "viral_score": 9,
+          "created_at": "2027-01-01T07:19:47.568838+00:00"
+        }
+      ]
     }
   },
   "clips_published": [
@@ -3257,6 +3321,38 @@
       "streamer": "VicePulse",
       "title": "GTA 6 Will Ruin Tryhards #Shorts",
       "published_at": "2027-01-01T07:12:54.450972+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_v4_20270102_s1.mp4",
+      "short_id": "LEONIDA 6:IL2iY_3epDU",
+      "streamer": "LEONIDA 6",
+      "title": "The Crazy GTA 6 Trailer Secret #Shorts",
+      "published_at": "2027-01-01T07:17:56.451838+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_LEONIDA_6_v4_20270102_s2.mp4",
+      "short_id": "LEONIDA 6:gvBIw11ZAjk",
+      "streamer": "LEONIDA 6",
+      "title": "The terrifying truth about GTA 6 NPCs #Shorts",
+      "published_at": "2027-01-01T07:18:34.360053+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_v4_20270102_s1.mp4",
+      "short_id": "VicePulse:yeR2nvRAleo",
+      "streamer": "VicePulse",
+      "title": "You will get arrested instantly in GTA 6 #Shorts",
+      "published_at": "2027-01-01T07:19:11.139988+00:00",
+      "viral_score": 9
+    },
+    {
+      "video_id": "short_VicePulse_v4_20270102_s2.mp4",
+      "short_id": "VicePulse:rsd3jrTzuyk",
+      "streamer": "VicePulse",
+      "title": "GTA 6 Will Ruin Your Favorite Getaway #Shorts",
+      "published_at": "2027-01-01T07:19:47.568838+00:00",
       "viral_score": 9
     }
   ]
