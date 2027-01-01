@@ -69,10 +69,11 @@ CHANNEL_PROFILES = {
 }
 
 # Official Rockstar video-only B-roll sources (audio stripped completely; zero Content ID risk)
+# Tuple: (youtube_id, local_path, exact_letterbox_crop_filter_from_cropdetect)
 BROLL_SOURCES = {
-    "trailer1": ("QdBZY2fkU-0", BROLL_DIR / "gta6_trailer1.mp4"),
-    "trailer2": ("VQRLujxTm3c", BROLL_DIR / "gta6_trailer2.mp4"),
-    "launch": ("rz1B4B2yBZY", BROLL_DIR / "gta6_launch.mp4"),
+    "trailer1": ("QdBZY2fkU-0", BROLL_DIR / "gta6_trailer1.mp4", ""),
+    "trailer2": ("VQRLujxTm3c", BROLL_DIR / "gta6_trailer2.mp4", "crop=1920:864:0:108,"),
+    "launch": ("rz1B4B2yBZY", BROLL_DIR / "gta6_launch.mp4", "crop=1920:960:0:60,"),
 }
 
 # 29 visually verified, 100% CLEAN, text-free cinematic shots mapped from contact sheets.
@@ -330,12 +331,12 @@ class AIShortsGenerator:
         except Exception:
             return 22.0
 
-    def _ensure_broll_bank(self) -> Dict[str, Path]:
+    def _ensure_broll_bank(self) -> Dict[str, Tuple[Path, str]]:
         """Ensures all 3 official Rockstar video-only trailers are cached locally/on cloud."""
-        available: Dict[str, Path] = {}
-        for key, (vid_id, path) in BROLL_SOURCES.items():
+        available: Dict[str, Tuple[Path, str]] = {}
+        for key, (vid_id, path, lb_crop) in BROLL_SOURCES.items():
             if path.exists() and path.stat().st_size > 2_000_000:
-                available[key] = path
+                available[key] = (path, lb_crop)
                 continue
             dl = self.renderer.download_video_slice(
                 f"https://www.youtube.com/watch?v={vid_id}",
@@ -346,18 +347,18 @@ class AIShortsGenerator:
                 video_only=True,
             )
             if dl and dl.exists() and dl.stat().st_size > 2_000_000:
-                available[key] = dl
+                available[key] = (dl, lb_crop)
         logger.info(f"B-roll bank ready: {sorted(available.keys())} ({len(available)}/3 official trailers)")
         return available
 
     def _select_matched_shots(
         self,
-        available_bank: Dict[str, Path],
+        available_bank: Dict[str, Tuple[Path, str]],
         hook: str,
         title: str,
         script: str,
         target_duration: float,
-    ) -> List[Tuple[Path, float, float, str]]:
+    ) -> List[Tuple[Path, str, float, float, str]]:
         """
         Scores every tagged shot across all available trailers against the script text.
         Shot #1 (0-3s scroll-stopper) prioritizes hook/title keywords strongly.
@@ -389,7 +390,7 @@ class AIShortsGenerator:
 
         scored.sort(key=lambda x: x[0], reverse=True)
 
-        selected: List[Tuple[Path, float, float, str]] = []
+        selected: List[Tuple[Path, str, float, float, str]] = []
         total = 0.0
         last_src = ""
         used_keys: Set[Tuple[str, float]] = set()
@@ -415,10 +416,11 @@ class AIShortsGenerator:
             s, sk, st, d, tags = pick
             used_keys.add((sk, st))
             last_src = sk
-            selected.append((available_bank[sk], st, d, f"{sk}@{st:.1f}s({','.join(tags[:2])})"))
+            p, lb_crop = available_bank[sk]
+            selected.append((p, lb_crop, st, d, f"{sk}@{st:.1f}s({','.join(tags[:2])})"))
             total += d
 
-        logger.info(f"Matched {len(selected)} shots to script: {[x[3] for x in selected[:4]]}...")
+        logger.info(f"Matched {len(selected)} shots to script: {[x[4] for x in selected[:4]]}...")
         return selected
 
     def _build_multiscene_bg(
@@ -433,10 +435,10 @@ class AIShortsGenerator:
         bank = self._ensure_broll_bank()
         seg_files: List[Path] = []
         try:
-            plan: List[Tuple[Path, float, float, bool]] = []
+            plan: List[Tuple[Path, str, float, float, bool]] = []
             if bank:
                 matched = self._select_matched_shots(bank, hook, title, script, target_duration)
-                plan = [(p, st, d, False) for p, st, d, _label in matched]
+                plan = [(p, lb, st, d, False) for p, lb, st, d, _label in matched]
             else:
                 locals_list = sorted(
                     [
@@ -454,15 +456,17 @@ class AIShortsGenerator:
                 for i in range(n_segs):
                     src = locals_list[i % len(locals_list)]
                     src_dur = self._get_media_duration(src)
-                    plan.append((src, random.uniform(4.0, max(5.0, src_dur - 5.0)), 3.2, True))
+                    plan.append((src, "", random.uniform(4.0, max(5.0, src_dur - 5.0)), 3.2, True))
 
-            for idx, (src, start, dur, is_splitscreen) in enumerate(plan):
+            for idx, (src, lb_crop, start, dur, is_splitscreen) in enumerate(plan):
                 seg_out = TEMP_DIR / f"{out_bg.stem}_seg{idx}.mp4"
                 zoom = 1.07 if (idx % 2 == 1) else 1.00
                 if is_splitscreen:
                     crop_expr = f"crop=1080:1240:0:680,crop=iw*{0.92/zoom:.3f}:ih*{0.92/zoom:.3f}:(iw-ow)/2:(ih-oh)/2,"
                 else:
+                    # Strip baked-in cinemascope black bars FIRST, then zoom/crop cleanly to full-bleed 9:16
                     crop_expr = (
+                        f"{lb_crop}"
                         f"crop=iw/{zoom:.3f}:ih/{zoom:.3f}:(iw-ow)/2:(ih-oh)/2,"
                         f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
                     )
@@ -472,10 +476,14 @@ class AIShortsGenerator:
                     f"eq=contrast=1.07:brightness=0.0:saturation=1.18,"
                     f"unsharp=3:3:0.5:3:3:0.0"
                 )
+                # Fast-coarse + exact-fine seek avoids AV1 keyframe snapping onto wrong scene
+                coarse_ss = max(0.0, start - 2.0)
+                fine_ss = start - coarse_ss
                 cmd = [
                     "ffmpeg", "-y",
-                    "-ss", f"{start:.2f}",
+                    "-ss", f"{coarse_ss:.2f}",
                     "-i", str(src),
+                    "-ss", f"{fine_ss:.2f}",
                     "-t", f"{dur:.2f}",
                     "-an",
                     "-vf", vf,
